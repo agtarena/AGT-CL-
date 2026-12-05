@@ -35,7 +35,7 @@
 }
 
 body {
-  background:var(--bg);
+  background:linear-gradient(rgba(9,6,17,.58),rgba(9,6,17,.72)),url("./agt-banner.png") center center / cover fixed no-repeat;
   color:var(--white);
   font-family:Arial,sans-serif;
   overflow-x:hidden;
@@ -48,18 +48,11 @@ body.menu-open {
 .agt-watermark-area {
   position:relative;
   isolation:isolate;
-  background:#090611;
+  background:transparent;
 }
 
 .agt-watermark-area::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:url("./fundo.png") center top / cover no-repeat;
-  opacity:.08;
-  filter:blur(1px);
-  pointer-events:none;
-  z-index:-1;
+  content:none;
 }
 
 /* CABEÇALHO */
@@ -68,7 +61,7 @@ header {
   position:sticky;
   top:0;
   z-index:30;
-  background:rgba(9,6,17,.96);
+  background:rgba(9,6,17,.82);
   border-bottom:1px solid #392052;
   padding:16px 7%;
   display:flex;
