@@ -1990,7 +1990,9 @@ footer span {color:var(--neon)}
         email,
         password,
         options: {
-          data: {nick}
+          data: {nick},
+          // Após confirmar o e-mail, retornar à página inicial publicada do AGT Arena.
+          emailRedirectTo: new URL('./', window.location.href).toString()
         }
       });
 
