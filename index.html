@@ -35,7 +35,7 @@
 }
 
 body {
-  background:linear-gradient(rgba(9,6,17,.58),rgba(9,6,17,.72)),url("./agt-banner.png") center center / cover fixed no-repeat;
+  background:#090611;
   color:var(--white);
   font-family:Arial,sans-serif;
   overflow-x:hidden;
@@ -625,7 +625,10 @@ header { position:sticky; }
   align-items:center;
   position:relative;
   overflow:hidden;
-  background:transparent;
+  background:
+    radial-gradient(ellipse at 75% 50%,#54208b55,transparent 48%),
+    linear-gradient(#09061173,#090611a6),
+    url("./agt-banner.png") center center / cover no-repeat;
 }
 
 .hero::after {
@@ -1434,7 +1437,8 @@ footer span {color:var(--neon)}
 <section class="hero" id="inicio">
   <div class="hero-content">
 
-    <div class="tag">ALIANÇA • GARRA • TALENTO</div>
+    <div class="tag">SUA JORNADA COMEÇA AQUI</div>
+    <div class="hero-subtag">ALIANÇA • GARRA • TALENTO</div>
 
     <div class="agt-smoke" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
