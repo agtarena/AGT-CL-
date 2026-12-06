@@ -34,11 +34,29 @@
   scroll-behavior:smooth;
 }
 
-body {
+html {
   background:#090611;
+}
+
+body {
+  position:relative;
+  isolation:isolate;
+  background:transparent;
   color:var(--white);
   font-family:Arial,sans-serif;
   overflow-x:hidden;
+}
+
+/* FUNDO GLOBAL: a arte do banner acompanha o site inteiro */
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(9,6,17,.48),rgba(9,6,17,.68)),
+    url("./agt-banner.png") center center / cover no-repeat;
 }
 
 body.menu-open {
@@ -626,9 +644,8 @@ header { position:sticky; }
   position:relative;
   overflow:hidden;
   background:
-    radial-gradient(ellipse at 75% 50%,#54208b55,transparent 48%),
-    linear-gradient(#09061173,#090611a6),
-    url("./agt-banner.png") center center / cover no-repeat;
+    radial-gradient(ellipse at 75% 50%,#54208b33,transparent 48%),
+    linear-gradient(rgba(9,6,17,.22),rgba(9,6,17,.38));
 }
 
 .hero::after {
@@ -735,7 +752,9 @@ section {
 }
 
 .card {
-  background:linear-gradient(145deg,#1d142c,#100c19);
+  background:linear-gradient(145deg,rgba(29,20,44,.78),rgba(16,12,25,.76));
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
   border:1px solid #49266b;
   padding:28px;
   border-radius:13px;
@@ -819,7 +838,7 @@ section {
   padding:14px;
   border:1px solid #39234f;
   border-radius:10px;
-  background:linear-gradient(110deg,#21152f,#100c19);
+  background:linear-gradient(110deg,rgba(33,21,47,.78),rgba(16,12,25,.76));
   transition:.25s;
 }
 
