@@ -241,12 +241,6 @@ body.agt-social-v2 .panel::before {
     linear-gradient(270deg,rgba(214,164,255,.65),transparent) right bottom/28px 2px no-repeat,
     linear-gradient(0deg,rgba(214,164,255,.65),transparent) right bottom/2px 28px no-repeat;
 }
-.agt-v2 .card > *,
-body.agt-profile-v2 .panel > *,
-body.agt-social-v2 .panel > * {
-  position:relative;
-  z-index:1;
-}
 
 /* Brilho de chama violeta no banner: apenas gradientes e transform/opacity */
 .agt-v2 .hero::before {
