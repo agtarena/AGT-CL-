@@ -1,0 +1,214 @@
+/* AGT Arena 2.0 — camada visual incremental.
+   Mantém a estrutura atual e aplica refinamentos sem substituir funcionalidades. */
+:root {
+  --agt-v2-bg: #090611;
+  --agt-v2-surface: #171020;
+  --agt-v2-surface-raised: #21152f;
+  --agt-v2-purple: #8b35ff;
+  --agt-v2-neon: #bd75ff;
+  --agt-v2-border: rgba(189,117,255,.28);
+  --agt-v2-text: #fff;
+  --agt-v2-muted: #b7abc5;
+  --agt-v2-radius: 16px;
+}
+body.agt-v2 {
+  color: var(--agt-v2-text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.agt-v2 header {
+  background: rgba(9,6,17,.91);
+  border-bottom-color: var(--agt-v2-border);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.agt-v2 .menu-panel {
+  background: linear-gradient(155deg,rgba(31,18,47,.99),rgba(9,6,17,.99) 78%);
+  border-left-color: rgba(189,117,255,.48);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+.agt-v2 .profile-card,
+.agt-v2 .card {
+  background: linear-gradient(145deg,rgba(34,22,51,.97),rgba(17,12,27,.97));
+  border-color: var(--agt-v2-border);
+  border-radius: var(--agt-v2-radius);
+  box-shadow: 0 12px 34px rgba(0,0,0,.18);
+}
+.agt-v2 .card {
+  transition: transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.agt-v2 .card:hover {
+  border-color: rgba(189,117,255,.72);
+  box-shadow: 0 14px 38px rgba(76,25,125,.22),0 0 0 1px rgba(189,117,255,.08);
+}
+.agt-v2 .btn,
+.agt-v2 .auth-submit {
+  background: linear-gradient(110deg,#7020d3 0%,#963ef0 52%,#b66aff 100%);
+  border: 1px solid rgba(218,184,255,.24);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(117,36,223,.22);
+}
+.agt-v2 .btn-outline {
+  background: rgba(25,15,38,.72);
+  border: 1px solid rgba(189,117,255,.58);
+  box-shadow: none;
+}
+.agt-v2 .menu-navigation a,
+.agt-v2 .menu-profile-link,
+.agt-v2 .menu-logout,
+.agt-v2 .auth-accordion {
+  border-color: rgba(189,117,255,.2);
+  border-radius: 11px;
+  background: rgba(25,16,37,.94);
+  transition: border-color .18s ease,background .18s ease,transform .18s ease;
+}
+.agt-v2 .menu-navigation a:hover,
+.agt-v2 .menu-profile-link:hover,
+.agt-v2 .auth-accordion:hover {
+  background: rgba(65,35,91,.72);
+  border-color: rgba(189,117,255,.68);
+}
+.agt-v2 input:focus-visible,
+.agt-v2 button:focus-visible,
+.agt-v2 a:focus-visible,
+.agt-v2 textarea:focus-visible,
+.agt-v2 select:focus-visible {
+  outline: 2px solid #d8b0ff;
+  outline-offset: 3px;
+}
+.agt-v2 .section-title h2 {
+  letter-spacing: -.035em;
+}
+.agt-v2 .section-title p {
+  color: var(--agt-v2-muted);
+}
+@media (max-width: 600px) {
+  .agt-v2 .card { padding: 22px; }
+  .agt-v2 section { padding-left: 6%; padding-right: 6%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agt-v2 *, .agt-v2 *::before, .agt-v2 *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* AGT Arena 2.0 — modernização progressiva das páginas de perfil e social */
+body.agt-profile-v2, body.agt-social-v2 {
+  background-color: var(--agt-v2-bg);
+  background-attachment: fixed;
+}
+body.agt-profile-v2 header,
+body.agt-social-v2 header {
+  background: rgba(9,6,17,.88);
+  border-bottom: 1px solid rgba(189,117,255,.32);
+  box-shadow: 0 8px 30px rgba(0,0,0,.22);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+body.agt-profile-v2 main,
+body.agt-social-v2 main {
+  animation: agt-v2-enter .45s ease both;
+}
+body.agt-profile-v2 .panel,
+body.agt-profile-v2 .stat,
+body.agt-social-v2 .panel {
+  border: 1px solid rgba(189,117,255,.25);
+  background: linear-gradient(145deg,rgba(34,22,51,.96),rgba(15,10,24,.96));
+  box-shadow: 0 14px 38px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.025);
+  border-radius: 17px;
+}
+body.agt-profile-v2 .page-title h1,
+body.agt-social-v2 .welcome h1 {
+  letter-spacing: -.04em;
+  text-shadow: 0 0 24px rgba(139,53,255,.38);
+}
+body.agt-profile-v2 .button,
+body.agt-social-v2 .primary-btn {
+  background: linear-gradient(115deg,#7020d3,#963ef0 58%,#b66aff);
+  border: 1px solid rgba(218,184,255,.28);
+  border-radius: 10px;
+  box-shadow: 0 7px 22px rgba(117,36,223,.2);
+  transition: transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+body.agt-profile-v2 .button:hover,
+body.agt-social-v2 .primary-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+  box-shadow: 0 10px 26px rgba(117,36,223,.3);
+}
+body.agt-profile-v2 input,
+body.agt-profile-v2 textarea,
+body.agt-profile-v2 select,
+body.agt-social-v2 input {
+  background-color: #0e0917;
+  border-color: rgba(189,117,255,.25);
+  border-radius: 10px;
+}
+body.agt-profile-v2 input:focus,
+body.agt-profile-v2 textarea:focus,
+body.agt-profile-v2 select:focus,
+body.agt-social-v2 input:focus {
+  border-color: #bd75ff;
+  box-shadow: 0 0 0 3px rgba(139,53,255,.14);
+  outline: none;
+}
+body.agt-profile-v2 .profile-head {
+  gap: 25px;
+}
+body.agt-profile-v2 .avatar-wrap img,
+body.agt-profile-v2 .avatar-placeholder {
+  box-shadow: 0 0 0 5px rgba(139,53,255,.10),0 0 30px rgba(139,53,255,.38);
+}
+body.agt-profile-v2 .performance-card,
+body.agt-profile-v2 .patent-panel,
+body.agt-profile-v2 .achievement,
+body.agt-profile-v2 .podium-card {
+  border-radius: 15px;
+}
+body.agt-social-v2 .layout {
+  gap: 20px;
+}
+body.agt-social-v2 .community-panel {
+  background: linear-gradient(150deg,rgba(35,22,52,.98),rgba(14,10,22,.98));
+}
+body.agt-social-v2 .search-box,
+body.agt-social-v2 #chat-area {
+  border-color: rgba(189,117,255,.26);
+  box-shadow: inset 0 1px rgba(255,255,255,.025);
+}
+body.agt-social-v2 .message {
+  border-color: rgba(189,117,255,.2);
+  box-shadow: 0 5px 15px rgba(0,0,0,.12);
+}
+body.agt-social-v2 .message.mine {
+  background: linear-gradient(120deg,rgba(104,48,166,.42),rgba(59,30,91,.62));
+  border-color: rgba(189,117,255,.38);
+}
+body.agt-social-v2 .tab.active,
+body.agt-social-v2 .main-tab.active {
+  box-shadow: 0 0 18px rgba(139,53,255,.2);
+}
+body.agt-profile-v2 a:focus-visible,
+body.agt-profile-v2 button:focus-visible,
+body.agt-profile-v2 input:focus-visible,
+body.agt-social-v2 a:focus-visible,
+body.agt-social-v2 button:focus-visible,
+body.agt-social-v2 input:focus-visible {
+  outline: 2px solid #d8b0ff;
+  outline-offset: 3px;
+}
+@keyframes agt-v2-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 700px) {
+  body.agt-profile-v2 main, body.agt-social-v2 main { width: min(100% - 24px,1200px); }
+  body.agt-profile-v2 .panel, body.agt-social-v2 .panel { border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.agt-profile-v2 main, body.agt-social-v2 main { animation: none; }
+}

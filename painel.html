@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090611">
+<title>Painel do Jogador | AGT Arena</title>
+<link rel="icon" href="./logo.png">
+<link rel="stylesheet" href="./agt-v2.css">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#090611;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}
+.dash-shell{width:min(1160px,92%);margin:0 auto;padding:26px 0 60px}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 24px;border-bottom:1px solid rgba(189,117,255,.2)}
+.dash-brand{font-weight:950;letter-spacing:2px;font-size:17px}.dash-brand span{color:#bd75ff}
+.dash-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.dash-nav a,.dash-nav button{border:1px solid rgba(189,117,255,.3);border-radius:10px;background:#171020;color:#eee;padding:10px 13px;text-decoration:none;font-size:12px;font-weight:800;cursor:pointer}
+.dash-nav a:hover,.dash-nav button:hover{border-color:#bd75ff;background:#261638}
+.dash-hero{position:relative;overflow:hidden;margin:28px 0 20px;padding:28px;border:1px solid rgba(189,117,255,.35);border-radius:22px;background:radial-gradient(ellipse at 85% 10%,rgba(139,53,255,.25),transparent 38%),linear-gradient(125deg,#211331,#100b19 70%);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.dash-hero:after{content:"AGT";position:absolute;right:7%;bottom:-55px;font-size:clamp(100px,20vw,220px);font-weight:1000;letter-spacing:-.1em;color:rgba(189,117,255,.055);pointer-events:none}
+.player-head{display:flex;align-items:center;gap:17px;min-width:0;position:relative;z-index:1}
+.player-avatar{width:76px;height:76px;flex:0 0 76px;border-radius:50%;object-fit:cover;border:3px solid #bd75ff;box-shadow:0 0 24px #8b35ff66;background:#21152f}
+.player-fallback{display:grid;place-items:center;font-size:30px;font-weight:900}
+.eyebrow{color:#bd75ff;font-size:10px;letter-spacing:2px;font-weight:900;margin:0 0 7px}
+.player-name{font-size:clamp(22px,4vw,34px);line-height:1.05;margin:0;font-weight:950;overflow-wrap:anywhere}
+.player-bio{color:#b7abc5;font-size:13px;margin:9px 0 0;max-width:550px}
+.hero-actions{position:relative;z-index:1;display:flex;gap:9px;flex-wrap:wrap}
+.action-primary,.action-secondary{padding:12px 15px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:900;white-space:nowrap}
+.action-primary{background:linear-gradient(110deg,#7020d3,#ad55ff);border:1px solid #c99aff44}
+.action-secondary{background:#171020;border:1px solid #63328d}
+.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:15px 0}
+.metric{padding:19px;border:1px solid rgba(189,117,255,.25);border-radius:16px;background:linear-gradient(145deg,#21152f,#130d20);min-width:0}
+.metric-label{font-size:10px;color:#b7abc5;letter-spacing:1.2px;font-weight:800;text-transform:uppercase}
+.metric-value{font-size:clamp(22px,3vw,30px);font-weight:950;margin:9px 0 3px;overflow-wrap:anywhere}
+.metric-note{font-size:11px;color:#9d8bab}
+.dash-columns{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}
+.panel{padding:21px;border:1px solid rgba(189,117,255,.25);border-radius:17px;background:linear-gradient(145deg,#1d1429,#110c1b)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.panel h2{font-size:15px;margin:0;font-weight:900}
+.panel-link{color:#d5aaff;font-size:11px;font-weight:800;text-decoration:none}
+.panel-link:hover{text-decoration:underline}
+.list{display:grid;gap:10px}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(189,117,255,.12)}
+.list-row:last-child{border-bottom:0;padding-bottom:0}
+.row-main{min-width:0}.row-title{font-size:12px;font-weight:800;overflow-wrap:anywhere}.row-sub{font-size:10px;color:#a99bb8;margin-top:4px}
+.row-value{font-size:12px;font-weight:900;color:#d7b6ff;white-space:nowrap}
+.empty{padding:17px;border:1px dashed rgba(189,117,255,.25);border-radius:12px;color:#a99bb8;font-size:12px;text-align:center}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick{display:flex;align-items:center;gap:11px;padding:14px;border:1px solid rgba(189,117,255,.2);border-radius:12px;background:#171020;text-decoration:none}
+.quick:hover{border-color:#bd75ff;background:#261638}
+.quick-icon{font-size:21px}.quick strong{display:block;font-size:11px}.quick small{display:block;color:#a99bb8;font-size:10px;margin-top:4px}
+.dash-status{margin:12px 0 0;color:#a99bb8;font-size:11px;min-height:16px}
+.gate{max-width:520px;margin:12vh auto;padding:30px;border:1px solid rgba(189,117,255,.35);border-radius:20px;background:#171020;text-align:center}
+.gate h1{font-size:25px;margin:0 0 10px}.gate p{color:#b7abc5;font-size:13px;line-height:1.6}
+.gate a{display:inline-block;margin-top:12px;padding:12px 17px;border-radius:10px;background:linear-gradient(110deg,#7020d3,#ad55ff);font-size:12px;font-weight:900;text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:800px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-columns{grid-template-columns:1fr}.dash-hero{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.dash-shell{width:92%;padding-top:14px}.dash-top{align-items:flex-start;flex-direction:column}.dash-nav{width:100%}.dash-nav a,.dash-nav button{flex:1;text-align:center}.dash-hero{padding:20px}.player-head{align-items:flex-start}.player-avatar{width:62px;height:62px;flex-basis:62px}.hero-actions{width:100%}.hero-actions a{flex:1;text-align:center}.metric{padding:15px}.quick-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="agt-v2">
+<div id="gate" class="gate" hidden>
+  <p class="eyebrow">ÁREA EXCLUSIVA AGT</p>
+  <h1>Entre na sua conta</h1>
+  <p>O Painel do Jogador é exclusivo para membros. Faça login no AGT Arena e volte para acessar suas informações.</p>
+  <a href="./index.html#inicio">IR PARA O LOGIN</a>
+</div>
+<div id="app" class="dash-shell" hidden>
+  <header class="dash-top">
+    <a class="dash-brand" href="./index.html" aria-label="AGT Arena início">AGT <span>ARENA</span></a>
+    <nav class="dash-nav" aria-label="Navegação do painel">
+      <a href="./index.html">Início</a>
+      <a href="./meu-perfil.html">Meu perfil</a>
+      <a href="./social.html">Social</a>
+      <a href="./loja.html">Loja</a>
+      <button id="logout" type="button">Sair</button>
+    </nav>
+  </header>
+
+  <section class="dash-hero">
+    <div class="player-head">
+      <div id="avatar-wrap"><div class="player-avatar player-fallback">🐍</div></div>
+      <div>
+        <p class="eyebrow">PAINEL DO JOGADOR</p>
+        <h1 class="player-name" id="player-name">Carregando...</h1>
+        <p class="player-bio" id="player-bio">Preparando sua central AGT.</p>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a class="action-primary" href="./meu-perfil.html">EDITAR PERFIL</a>
+      <a class="action-secondary" href="./ranking-mensal.html">VER RANKINGS</a>
+    </div>
+  </section>
+
+  <section class="dash-grid" aria-label="Resumo do jogador">
+    <article class="metric"><div class="metric-label">Moedas AGT</div><div class="metric-value" id="wallet-value">—</div><div class="metric-note">Saldo da sua carteira</div></article>
+    <article class="metric"><div class="metric-label">Posição diária</div><div class="metric-value" id="rank-value">—</div><div class="metric-note" id="rank-note">Último dia disponível</div></article>
+    <article class="metric"><div class="metric-label">Sua pontuação</div><div class="metric-value" id="score-value">—</div><div class="metric-note" id="score-note">Registro mais recente</div></article>
+    <article class="metric"><div class="metric-label">Amigos</div><div class="metric-value" id="friends-value">—</div><div class="metric-note" id="requests-note">Na comunidade AGT</div></article>
+  </section>
+
+  <div class="dash-columns">
+    <section class="panel">
+      <div class="panel-head"><h2>🏆 Ranking do último dia</h2><a class="panel-link" href="./index.html#ranking">Ranking completo ↗</a></div>
+      <div id="ranking-list" class="list"><div class="empty">Carregando classificação...</div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>📅 Próximos eventos</h2><a class="panel-link" href="./index.html#eventos">Comunidade ↗</a></div>
+      <div id="events-list" class="list"><div class="empty">Carregando eventos...</div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>💎 Atividade da carteira</h2><a class="panel-link" href="./loja.html">Abrir loja ↗</a></div>
+      <div id="wallet-history" class="list"><div class="empty">Carregando movimentações...</div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>⚡ Acesso rápido</h2></div>
+      <div class="quick-grid">
+        <a class="quick" href="./meu-perfil.html"><span class="quick-icon">👤</span><span><strong>Meu perfil</strong><small>Avatar e estatísticas</small></span></a>
+        <a class="quick" href="./social.html"><span class="quick-icon">💬</span><span><strong>AGT Social</strong><small>Amigos e conversas</small></span></a>
+        <a class="quick" href="./loja.html"><span class="quick-icon">🛍️</span><span><strong>Loja AGT</strong><small>Itens e personalização</small></span></a>
+        <a class="quick" href="./ranking-mensal.html"><span class="quick-icon">👑</span><span><strong>Ranking mensal</strong><small>Acompanhe sua evolução</small></span></a>
+      </div>
+    </section>
+  </div>
+  <p id="dash-status" class="dash-status" role="status">Sincronizando dados da sua conta...</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const SUPABASE_URL='https://lbknsgfpfxkvypkxbcmy.supabase.co';
+  const SUPABASE_KEY='sb_publishable_HMTbt0R6ffjBExr_kdCYDA_xmnU6xXA';
+  const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const $=id=>document.getElementById(id);
+  const fmt=n=>Number(n||0).toLocaleString('pt-BR');
+  const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const setStatus=text=>{$('dash-status').textContent=text};
+  function showGate(){ $('app').hidden=true; $('gate').hidden=false; }
+  function showApp(){ $('gate').hidden=true; $('app').hidden=false; }
+  function avatar(profile,user){
+    const url=profile?.avatar_url||user?.user_metadata?.avatar_url||'';
+    if(url){$('avatar-wrap').innerHTML='<img class="player-avatar" alt="Foto do jogador" src="'+escapeHTML(url)+'">';}
+    else{$('avatar-wrap').innerHTML='<div class="player-avatar player-fallback">🐍</div>';}
+  }
+  async function loadDashboard(user){
+    showApp();
+    setStatus('Sincronizando dados da sua conta...');
+    const [profileRes,walletRes,friendsRes,requestsRes,txRes,eventsRes,rankingRes]=await Promise.all([
+      db.from('profiles').select('id,nick,avatar_url,bio').eq('id',user.id).maybeSingle(),
+      db.rpc('agt_get_wallet_balance'),
+      db.from('friendships').select('id',{count:'exact',head:true}).or('user1_id.eq.'+user.id+',user2_id.eq.'+user.id),
+      db.from('friend_requests').select('id',{count:'exact',head:true}).eq('receiver_id',user.id).eq('status','pending'),
+      db.from('agt_wallet_transactions').select('amount,transaction_type,description,created_at,balance_after').eq('user_id',user.id).order('created_at',{ascending:false}).limit(5),
+      db.from('events').select('id,title,description,starts_at,ends_at').gte('starts_at',new Date().toISOString()).order('starts_at',{ascending:true}).limit(4),
+      db.from('agt_ranking_daily').select('source_date,nick,score').order('source_date',{ascending:false}).limit(1000)
+    ]);
+
+    const profile=profileRes.data||{};
+    const nick=profile.nick||user.user_metadata?.nick||user.email?.split('@')[0]||'Jogador AGT';
+    $('player-name').textContent=nick;
+    $('player-bio').textContent=profile.bio||'Sua jornada na AGT continua. Personalize seu perfil e acompanhe sua evolução.';
+    avatar(profile,user);
+
+    $('wallet-value').textContent=walletRes.error?'—':fmt(walletRes.data);
+    if(walletRes.error) console.warn('Carteira:',walletRes.error.message);
+
+    $('friends-value').textContent=friendsRes.error?'—':fmt(friendsRes.count);
+    $('requests-note').textContent=requestsRes.error?'Pedidos pendentes indisponíveis':fmt(requestsRes.count)+' pedido(s) aguardando';
+    
+    renderTransactions(txRes);
+    renderEvents(eventsRes);
+    renderRanking(rankingRes,nick);
+
+    const warnings=[profileRes,walletRes,friendsRes,requestsRes,txRes,eventsRes,rankingRes].filter(x=>x.error);
+    setStatus(warnings.length?'Painel carregado com algumas informações indisponíveis. Verifique as permissões de leitura das tabelas.':'Painel atualizado com os dados disponíveis da sua conta.');
+  }
+
+  function renderTransactions(res){
+    const root=$('wallet-history');
+    if(res.error){root.innerHTML='<div class="empty">Não foi possível consultar o histórico da carteira.</div>';return}
+    if(!res.data?.length){root.innerHTML='<div class="empty">Nenhuma movimentação registrada ainda.</div>';return}
+    root.innerHTML=res.data.map(item=>{
+      const positive=Number(item.amount)>=0;
+      const date=item.created_at?new Date(item.created_at).toLocaleDateString('pt-BR'):'';
+      return '<div class="list-row"><div class="row-main"><div class="row-title">'+escapeHTML(item.description||item.transaction_type||'Movimentação')+'</div><div class="row-sub">'+escapeHTML(date)+'</div></div><div class="row-value">'+(positive?'+':'')+fmt(item.amount)+' moedas</div></div>';
+    }).join('');
+  }
+
+  function renderEvents(res){
+    const root=$('events-list');
+    if(res.error){root.innerHTML='<div class="empty">Eventos indisponíveis no momento.</div>';return}
+    if(!res.data?.length){root.innerHTML='<div class="empty">Nenhum evento futuro publicado. Fique de olho nas novidades!</div>';return}
+    root.innerHTML=res.data.map(item=>{
+      const date=item.starts_at?new Date(item.starts_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Data a confirmar';
+      return '<div class="list-row"><div class="row-main"><div class="row-title">'+escapeHTML(item.title)+'</div><div class="row-sub">'+escapeHTML(item.description||'Evento da comunidade AGT')+'</div></div><div class="row-value">'+escapeHTML(date)+'</div></div>';
+    }).join('');
+  }
+
+  function renderRanking(res,nick){
+    const root=$('ranking-list');
+    if(res.error||!res.data?.length){root.innerHTML='<div class="empty">Ainda não há dados de ranking disponíveis.</div>';return}
+    const latestDate=res.data[0].source_date;
+    const dayRows=res.data.filter(row=>row.source_date===latestDate);
+    const sorted=dayRows.sort((a,b)=>Number(b.score||0)-Number(a.score||0));
+    const mine=sorted.find(row=>String(row.nick||'').toLocaleLowerCase('pt-BR')===nick.toLocaleLowerCase('pt-BR'));
+    $('rank-value').textContent=mine?'#'+(sorted.indexOf(mine)+1):'—';
+    $('rank-note').textContent=mine?'Classificação de '+new Date(latestDate+'T12:00:00').toLocaleDateString('pt-BR'):'Nick ainda não localizado no último ranking';
+    $('score-value').textContent=mine?fmt(mine.score):'—';
+    $('score-note').textContent=mine?'Pontuação registrada em '+new Date(latestDate+'T12:00:00').toLocaleDateString('pt-BR'):'Consulte o ranking para conferir seus registros';
+    const top=sorted.slice(0,5);
+    root.innerHTML=top.map((row,index)=>{
+      const isMe=String(row.nick||'').toLocaleLowerCase('pt-BR')===nick.toLocaleLowerCase('pt-BR');
+      return '<div class="list-row"><div class="row-main"><div class="row-title">'+(index===0?'🥇':index===1?'🥈':index===2?'🥉':'#'+(index+1))+' '+escapeHTML(row.nick)+(isMe?' (você)':'')+'</div><div class="row-sub">'+(isMe?'Seu registro':'Pontuação do dia')+'</div></div><div class="row-value">'+fmt(row.score)+'</div></div>';
+    }).join('')||'<div class="empty">Sem pontuações para exibir.</div>';
+  }
+
+  $('logout').addEventListener('click',async()=>{
+    $('logout').disabled=true;
+    const {error}=await db.auth.signOut();
+    if(error){setStatus('Não foi possível sair: '+error.message);$('logout').disabled=false;return}
+    showGate();
+  });
+
+  db.auth.getSession().then(({data,error})=>{
+    if(error||!data.session?.user){showGate();return}
+    loadDashboard(data.session.user).catch(error=>{console.error(error);setStatus('Não foi possível carregar o painel. Atualize a página ou tente novamente.')});
+  });
+  db.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT'){showGate();}
+    else if(event==='SIGNED_IN'&&session?.user){loadDashboard(session.user).catch(console.error);}
+  });
+})();
+</script>
+</body>
+</html>
