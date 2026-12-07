@@ -612,7 +612,7 @@ header { position:sticky; }
   height:150px;
   border-radius:50%;
   background:radial-gradient(ellipse at 50% 75%,#be4bff8c 0%,#8700ff47 35%,#6400ff14 60%,transparent 75%);
-  filter:blur(13px);
+  /* Gradiente já tem bordas suaves; evitar blur pesado em aparelhos fracos. */
   opacity:0;
   transform-origin:center bottom;
   animation:agtSmokeParticles 4s ease-in-out infinite;
