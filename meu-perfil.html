@@ -140,8 +140,8 @@ body.profile-bg-sapphire-palace::before{background:radial-gradient(circle at 25%
 .avatar-wrap[class*="frame-"]{isolation:isolate;display:grid;place-items:center}
 .avatar-wrap[class*="frame-"]::before{
  content:"";position:absolute;inset:1px;z-index:2;pointer-events:none;
- border:7px solid transparent;border-radius:27px;
- background:linear-gradient(transparent,transparent) padding-box,var(--frame-metal) border-box;
+ padding:7px;border-radius:27px;background:var(--frame-metal);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
  box-shadow:0 0 0 2px #100819,0 0 17px var(--frame-glow);
 }
 .avatar-wrap[class*="frame-"]::after{
