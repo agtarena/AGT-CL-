@@ -119,6 +119,64 @@
 .item-purchase-actions button{flex:1}
 .item-purchase-cancel{border:1px solid #76539a;border-radius:9px;padding:10px;background:#30203d;color:#fff;font-weight:800;cursor:pointer}
 </style>  <link rel="stylesheet" href="./agt-v2.css">
+<style>
+
+/* Prévia das molduras: aro vazado, ornamentos exclusivos e avatar visível */
+.preview-frame .preview-avatar{isolation:isolate;z-index:0}
+.preview-frame .preview-avatar::before{
+ content:"";position:absolute;z-index:-1;inset:-8px;pointer-events:none;
+ border:6px solid transparent;border-radius:21px;
+ background:linear-gradient(transparent,transparent) padding-box,var(--frame-metal) border-box;
+ box-shadow:0 0 0 2px #100819,0 0 14px var(--frame-glow);
+}
+.preview-frame .preview-avatar::after{
+ content:"";position:absolute;z-index:1;inset:-13px;pointer-events:none;
+ background:var(--frame-ornaments);filter:drop-shadow(0 0 3px var(--frame-glow));
+}
+.preview-frame.imperial-gold-frame,.preview-frame.royal-frame{
+ --frame-metal:linear-gradient(135deg,#fff2ae,#c88b22 22%,#51300d 44%,#ffe28a 64%,#8a5412 82%,#fff0b0);
+ --frame-highlight:#ffe39a;--frame-glow:#e5a52c99;
+ --frame-ornaments:radial-gradient(circle at 50% 0%,#fff2b5 0 5px,#b77a19 6px 8px,transparent 9px),radial-gradient(circle at 0% 50%,#ffe6a0 0 4px,#8c5918 5px 7px,transparent 8px),radial-gradient(circle at 100% 50%,#ffe6a0 0 4px,#8c5918 5px 7px,transparent 8px),linear-gradient(45deg,transparent 42%,#ffe39a 46% 53%,#8d5b19 57%,transparent 62%) left top/22px 22px no-repeat,linear-gradient(135deg,transparent 42%,#ffe39a 46% 53%,#8d5b19 57%,transparent 62%) right top/22px 22px no-repeat,linear-gradient(315deg,transparent 42%,#ffe39a 46% 53%,#8d5b19 57%,transparent 62%) left bottom/22px 22px no-repeat,linear-gradient(225deg,transparent 42%,#ffe39a 46% 53%,#8d5b19 57%,transparent 62%) right bottom/22px 22px no-repeat;
+}
+.preview-frame.diamond-crown-frame,.preview-frame.silver-diamond-frame{
+ --frame-metal:linear-gradient(135deg,#fff,#9eeaff 18%,#45688e 38%,#f5ffff 55%,#7599c7 76%,#fff);
+ --frame-highlight:#d9f8ff;--frame-glow:#75dfffaa;
+ --frame-ornaments:conic-gradient(from 45deg at 50% 0%,transparent 0 12%,#fff 13% 18%,#6dcfff 19% 25%,transparent 26%) top/28px 19px no-repeat,radial-gradient(circle at 50% 0%,#fff 0 5px,#6ecfff 6px 8px,transparent 9px),radial-gradient(circle at 0% 50%,#eaffff 0 4px,#6ba9df 5px 7px,transparent 8px),radial-gradient(circle at 100% 50%,#eaffff 0 4px,#6ba9df 5px 7px,transparent 8px),linear-gradient(45deg,transparent 42%,#fff 47% 53%,#75cfff 58%,transparent 63%) left top/19px 19px no-repeat,linear-gradient(135deg,transparent 42%,#fff 47% 53%,#75cfff 58%,transparent 63%) right top/19px 19px no-repeat,linear-gradient(315deg,transparent 42%,#fff 47% 53%,#75cfff 58%,transparent 63%) left bottom/19px 19px no-repeat,linear-gradient(225deg,transparent 42%,#fff 47% 53%,#75cfff 58%,transparent 63%) right bottom/19px 19px no-repeat;
+}
+.preview-frame.rose-pearl-frame,.preview-frame.pink-sapphire-frame,.preview-frame.sakura-frame,.preview-frame.rose-glow{
+ --frame-metal:linear-gradient(135deg,#fff0f8,#ff9dcc 20%,#713354 42%,#ffe7f2 62%,#c45b9e 82%,#fff0f8);
+ --frame-highlight:#ffd6ed;--frame-glow:#ff83cbaa;
+ --frame-ornaments:radial-gradient(circle at 14% 14%,#fff8fa 0 3px,#e8a6c7 4px 6px,transparent 7px),radial-gradient(circle at 86% 14%,#fff8fa 0 3px,#e8a6c7 4px 6px,transparent 7px),radial-gradient(circle at 14% 86%,#fff8fa 0 3px,#e8a6c7 4px 6px,transparent 7px),radial-gradient(circle at 86% 86%,#fff8fa 0 3px,#e8a6c7 4px 6px,transparent 7px),radial-gradient(circle at 50% 0%,#fff 0 4px,#ff9dcc 5px 7px,transparent 8px),radial-gradient(circle at 0% 50%,#fff 0 3px,#ff9dcc 4px 6px,transparent 7px),radial-gradient(circle at 100% 50%,#fff 0 3px,#ff9dcc 4px 6px,transparent 7px);
+}
+.preview-frame.royal-ruby-frame,.preview-frame.ruby-frame{
+ --frame-metal:linear-gradient(135deg,#ffe0b5,#e83254 20%,#4e1026 42%,#ff9e9e 62%,#8e1537 82%,#ffd6a0);
+ --frame-highlight:#ff9b9b;--frame-glow:#ff315bba;
+ --frame-ornaments:radial-gradient(circle at 50% 0%,#fff0cf 0 4px,#ff365d 5px 8px,#71102b 9px,transparent 10px),radial-gradient(circle at 0% 50%,#ffb5a8 0 4px,#a51c3e 5px 7px,transparent 8px),radial-gradient(circle at 100% 50%,#ffb5a8 0 4px,#a51c3e 5px 7px,transparent 8px),linear-gradient(45deg,transparent 38%,#ffd6a0 43% 49%,#a51c3e 54%,transparent 60%) left top/24px 24px no-repeat,linear-gradient(135deg,transparent 38%,#ffd6a0 43% 49%,#a51c3e 54%,transparent 60%) right top/24px 24px no-repeat,linear-gradient(315deg,transparent 38%,#ffd6a0 43% 49%,#a51c3e 54%,transparent 60%) left bottom/24px 24px no-repeat,linear-gradient(225deg,transparent 38%,#ffd6a0 43% 49%,#a51c3e 54%,transparent 60%) right bottom/24px 24px no-repeat;
+}
+.preview-frame.ice-frame{
+ --frame-metal:linear-gradient(135deg,#fff,#9deeff 20%,#1d507b 42%,#e6fcff 62%,#459ee0 82%,#fff);
+ --frame-highlight:#d8fbff;--frame-glow:#61cfffbb;
+ --frame-ornaments:conic-gradient(from 0deg at 50% 0%,transparent 0 10%,#dffaff 11% 15%,#52baff 16% 20%,transparent 21%) top/28px 22px no-repeat,conic-gradient(from 90deg at 0% 50%,transparent 0 10%,#dffaff 11% 15%,#52baff 16% 20%,transparent 21%) left/22px 28px no-repeat,conic-gradient(from 180deg at 50% 100%,transparent 0 10%,#dffaff 11% 15%,#52baff 16% 20%,transparent 21%) bottom/28px 22px no-repeat,conic-gradient(from 270deg at 100% 50%,transparent 0 10%,#dffaff 11% 15%,#52baff 16% 20%,transparent 21%) right/22px 28px no-repeat,radial-gradient(circle at 50% 0%,#fff 0 3px,#6dcfff 4px 6px,transparent 7px);
+}
+.preview-frame.emerald-frame{
+ --frame-metal:linear-gradient(135deg,#dcffeb,#39d995 20%,#104b39 42%,#b8ffdc 62%,#07825a 82%,#dcffeb);
+ --frame-highlight:#b8ffdc;--frame-glow:#35e6a0aa;
+ --frame-ornaments:radial-gradient(ellipse at 50% 0%,#d7ffe8 0 4px,#24a96e 5px 8px,transparent 9px),radial-gradient(ellipse at 0% 50%,#baffd9 0 4px,#087e59 5px 8px,transparent 9px),radial-gradient(ellipse at 100% 50%,#baffd9 0 4px,#087e59 5px 8px,transparent 9px),linear-gradient(45deg,transparent 35%,#caffdf 43% 50%,#087e59 58%,transparent 65%) left top/23px 23px no-repeat,linear-gradient(135deg,transparent 35%,#caffdf 43% 50%,#087e59 58%,transparent 65%) right top/23px 23px no-repeat,linear-gradient(315deg,transparent 35%,#caffdf 43% 50%,#087e59 58%,transparent 65%) left bottom/23px 23px no-repeat,linear-gradient(225deg,transparent 35%,#caffdf 43% 50%,#087e59 58%,transparent 65%) right bottom/23px 23px no-repeat;
+}
+.preview-frame.obsidian-frame{
+ --frame-metal:linear-gradient(135deg,#fff,#8c9aaf 20%,#171c29 42%,#e4e9f4 62%,#596276 82%,#fff);
+ --frame-highlight:#dce3f4;--frame-glow:#aab8d6aa;
+ --frame-ornaments:linear-gradient(90deg,transparent 0 30%,#e7edf8 31% 38%,#58647a 39% 48%,transparent 49%) top/100% 5px no-repeat,linear-gradient(90deg,transparent 0 30%,#e7edf8 31% 38%,#58647a 39% 48%,transparent 49%) bottom/100% 5px no-repeat,radial-gradient(circle at 0% 50%,#e9efff 0 3px,#566176 4px 7px,transparent 8px),radial-gradient(circle at 100% 50%,#e9efff 0 3px,#566176 4px 7px,transparent 8px),linear-gradient(45deg,transparent 35%,#dce3f4 45% 52%,#4b566b 60%,transparent 67%) left top/22px 22px no-repeat,linear-gradient(135deg,transparent 35%,#dce3f4 45% 52%,#4b566b 60%,transparent 67%) right top/22px 22px no-repeat,linear-gradient(315deg,transparent 35%,#dce3f4 45% 52%,#4b566b 60%,transparent 67%) left bottom/22px 22px no-repeat,linear-gradient(225deg,transparent 35%,#dce3f4 45% 52%,#4b566b 60%,transparent 67%) right bottom/22px 22px no-repeat;
+}
+.preview-frame.cyber-frame,.preview-frame.neon-purple,.preview-frame.cyber,.preview-frame.galaxy,.preview-frame.flame,.preview-frame.butterfly{
+ --frame-metal:linear-gradient(135deg,#e8d5ff,#a94dff 20%,#201238 42%,#20eaff 62%,#6424b5 82%,#f0d9ff);
+ --frame-highlight:#d8a9ff;--frame-glow:#a24dffb8;
+ --frame-ornaments:linear-gradient(90deg,transparent 0 15%,#22eaff 16% 22%,transparent 23% 77%,#bd65ff 78% 84%,transparent 85%) top/100% 6px no-repeat,linear-gradient(90deg,transparent 0 15%,#22eaff 16% 22%,transparent 23% 77%,#bd65ff 78% 84%,transparent 85%) bottom/100% 6px no-repeat,linear-gradient(0deg,transparent 0 15%,#22eaff 16% 22%,transparent 23% 77%,#bd65ff 78% 84%,transparent 85%) left/6px 100% no-repeat,linear-gradient(0deg,transparent 0 15%,#22eaff 16% 22%,transparent 23% 77%,#bd65ff 78% 84%,transparent 85%) right/6px 100% no-repeat,radial-gradient(circle at 50% 0%,#fff 0 3px,#22eaff 4px 6px,transparent 7px);
+}
+.preview-frame.ice-frame .preview-avatar::before{border-radius:15px}
+.preview-frame.obsidian-frame .preview-avatar::before{border-radius:10px}
+
+</style>
 </head><body class="agt-v2">
 <header class="top"><a class="brand" href="./index.html">AGT ARENA</a><div class="top-actions"><div class="wallet">🪙 <span id="balance">0 moedas</span></div><a class="back" href="./index.html">← Início</a></div></header>
 <main class="wrap"><div class="intro"><h1>LOJA AGT</h1><p>Personalize seu perfil, destaque seu nick e mostre seu estilo na arena.</p></div>
@@ -251,36 +309,4 @@ init();})();
 </script></body></html>
 
 
-<style>
-/* PRÉVIA DA LOJA — molduras ornamentais combinando com o perfil */
-.preview-frame .preview-avatar{isolation:isolate}
-.preview-frame .preview-avatar::before{
- content:"";position:absolute;z-index:-1;inset:-10px;pointer-events:none;
- border:4px solid transparent;border-radius:22px;
- background:linear-gradient(145deg,#f2d7ff,#8b35ff 28%,#27133d 52%,#d6a0ff 76%,#51217a) border-box;
- clip-path:polygon(18% 0,82% 0,100% 18%,100% 82%,82% 100%,18% 100%,0 82%,0 18%);
- box-shadow:0 0 0 2px #12091d,0 0 15px #8b35ff88;
-}
-.preview-frame .preview-avatar::after{
- content:"";position:absolute;z-index:1;inset:-14px;pointer-events:none;
- background:
-  radial-gradient(circle at 50% 0%,#f4d8ff 0 3px,#9d52e8 4px,transparent 7px),
-  radial-gradient(circle at 50% 100%,#e8c6ff 0 3px,#7130b2 4px,transparent 7px),
-  radial-gradient(circle at 0% 50%,#e8c6ff 0 3px,#7130b2 4px,transparent 7px),
-  radial-gradient(circle at 100% 50%,#e8c6ff 0 3px,#7130b2 4px,transparent 7px),
-  linear-gradient(135deg,transparent 42%,#d8a5ff 48%,#5b258b 52%,transparent 58%) left top/15px 15px no-repeat,
-  linear-gradient(225deg,transparent 42%,#d8a5ff 48%,#5b258b 52%,transparent 58%) right top/15px 15px no-repeat,
-  linear-gradient(45deg,transparent 42%,#d8a5ff 48%,#5b258b 52%,transparent 58%) left bottom/15px 15px no-repeat,
-  linear-gradient(315deg,transparent 42%,#d8a5ff 48%,#5b258b 52%,transparent 58%) right bottom/15px 15px no-repeat;
-}
-.preview-frame.imperial-gold-frame .preview-avatar::before{background:linear-gradient(145deg,#fff0a8,#b77a19 28%,#3a2510 52%,#f7cf65 76%,#8e5b18) border-box}
-.preview-frame.diamond-crown-frame .preview-avatar::before,.preview-frame.silver-diamond-frame .preview-avatar::before{background:linear-gradient(145deg,#fff,#78dfff 28%,#344d70 52%,#e6fbff 76%,#648dff) border-box}
-.preview-frame.rose-pearl-frame .preview-avatar::before,.preview-frame.pink-sapphire-frame .preview-avatar::before{background:linear-gradient(145deg,#fff0f8,#ff8bcf 28%,#6e2856 52%,#ffe4f1 76%,#b84c9a) border-box}
-.preview-frame.royal-ruby-frame .preview-avatar::before,.preview-frame.ruby-frame .preview-avatar::before{background:linear-gradient(145deg,#ffd0a7,#ff365d 28%,#57132a 52%,#ffb0a7 76%,#9b263f) border-box}
-.preview-frame.ice-frame .preview-avatar::before{background:linear-gradient(145deg,#fff,#a9efff 28%,#244a72 52%,#d8fbff 76%,#3b9dff) border-box}
-.preview-frame.emerald-frame .preview-avatar::before{background:linear-gradient(145deg,#d8ffe9,#5affb1 28%,#124b39 52%,#b8ffdc 76%,#087e59) border-box}
-.preview-frame.obsidian-frame .preview-avatar::before{background:linear-gradient(145deg,#fff,#8995aa 28%,#171c29 52%,#dce3f4 76%,#596276) border-box}
-.preview-frame.sakura-frame .preview-avatar::before,.preview-frame.rose-glow .preview-avatar::before{background:linear-gradient(145deg,#fff0fa,#ff8acb 28%,#64245d 52%,#ffd6ee 76%,#bb63d7) border-box}
-.preview-frame.cyber-frame .preview-avatar::before{background:linear-gradient(145deg,#f3d8ff,#bd65ff 28%,#201238 52%,#8b35ff 76%,#22eaff) border-box}
 
-</style>
