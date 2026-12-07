@@ -110,3 +110,24 @@ Também considerar que tabelas novas podem não ser expostas automaticamente pel
 ## Próxima entrega técnica
 
 Concluir o inventário de segurança e dependências; depois implementar a primeira camada visual compartilhada e o painel do membro, começando pela página inicial e navegação.
+
+
+## Progresso de implementação
+
+### Entrega 1 — Camada visual e painel do jogador
+- [x] Criada a branch isolada `agt-arena-2.0`.
+- [x] Criado `agt-v2.css` com a primeira camada visual compartilhada.
+- [x] Aplicada a camada visual à página inicial sem reescrever seus módulos.
+- [x] Criada a página `painel.html`, exclusiva para sessões autenticadas.
+- [x] Adicionado o acesso ao painel dentro da área de membro no menu da página inicial.
+- [x] Painel consulta perfil, saldo via RPC autenticada, amizades, pedidos pendentes, histórico da carteira, eventos futuros e ranking diário mais recente.
+- [x] Consultas usam o cliente Supabase já existente e a chave publishable; nenhuma chave privilegiada foi adicionada.
+- [x] Verificado no banco que o ranking diário mais recente contém 28 registros, permitindo calcular a classificação do dia sem baixar o histórico inteiro.
+- [ ] Validar visualmente em navegador Android e desktop e conferir os dados com uma conta de membro real.
+- [ ] Aplicar a camada visual às demais páginas e executar os testes de regressão.
+
+### Limitações conhecidas desta primeira entrega
+- O painel mostra a pontuação e a posição do jogador apenas quando o nick atual corresponde a um registro do último dia disponível no ranking.
+- A lista de eventos depende de registros com `starts_at` futuro.
+- Conquistas e notificações ainda não foram criadas; os espaços correspondentes entram nas próximas fases.
+- A branch ainda não foi publicada no GitHub Pages nem mesclada à `main`.
