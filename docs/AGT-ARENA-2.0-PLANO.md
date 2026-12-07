@@ -131,3 +131,10 @@ Concluir o inventário de segurança e dependências; depois implementar a prime
 - A lista de eventos depende de registros com `starts_at` futuro.
 - Conquistas e notificações ainda não foram criadas; os espaços correspondentes entram nas próximas fases.
 - A branch ainda não foi publicada no GitHub Pages nem mesclada à `main`.
+
+
+## Atualização visual — perfil e social
+- [x] `meu-perfil.html`: conectado à camada visual `agt-v2.css` e aplicado acabamento 2.0 sem substituir a lógica existente de perfil, histórico, patentes e conquistas.
+- [x] `social.html`: conectado à camada visual `agt-v2.css` e aplicado acabamento 2.0 sem substituir conversas, amigos, solicitações ou chamadas.
+- [x] Estilos isolados por classes de página para reduzir interferência com as demais telas.
+- [ ] Testar visualmente em celular e desktop com conta de membro; validar permissões/RLS e fluxos reais antes de publicar.
