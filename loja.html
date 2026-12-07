@@ -125,8 +125,8 @@
 .preview-frame .preview-avatar{isolation:isolate;z-index:0}
 .preview-frame .preview-avatar::before{
  content:"";position:absolute;z-index:-1;inset:-8px;pointer-events:none;
- border:6px solid transparent;border-radius:21px;
- background:linear-gradient(transparent,transparent) padding-box,var(--frame-metal) border-box;
+ padding:6px;border-radius:21px;background:var(--frame-metal);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
  box-shadow:0 0 0 2px #100819,0 0 14px var(--frame-glow);
 }
 .preview-frame .preview-avatar::after{
