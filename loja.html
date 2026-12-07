@@ -249,3 +249,35 @@ document.getElementById('admin-adjust').addEventListener('click',async()=>{admin
 document.getElementById('admin-save-item').addEventListener('click',async()=>{adminMsg.textContent='Salvando item...';const vals={p_item_id:document.getElementById('item-id').value.trim()||null,p_slug:document.getElementById('item-slug').value.trim(),p_name:document.getElementById('item-name').value.trim(),p_category:document.getElementById('item-category').value,p_price:Number(document.getElementById('item-price').value),p_description:document.getElementById('item-description').value.trim(),p_visual_key:document.getElementById('item-visual').value.trim(),p_active:true};const {error}=await db.rpc('agt_admin_save_item',vals);adminMsg.textContent=error?'Erro: '+error.message:'Item cadastrado com sucesso!';if(!error){await loadItems();['item-id','item-slug','item-name','item-price','item-description'].forEach(id=>document.getElementById(id).value='')}});
 init();})();
 </script></body></html>
+
+
+/* PRÉVIA DA LOJA — molduras ornamentais combinando com o perfil */
+.preview-frame .preview-avatar{isolation:isolate}
+.preview-frame .preview-avatar::before{
+ content:"";position:absolute;z-index:-1;inset:-10px;pointer-events:none;
+ border:4px solid transparent;border-radius:22px;
+ background:linear-gradient(145deg,#f2d7ff,#8b35ff 28%,#27133d 52%,#d6a0ff 76%,#51217a) border-box;
+ clip-path:polygon(18% 0,82% 0,100% 18%,100% 82%,82% 100%,18% 100%,0 82%,0 18%);
+ box-shadow:0 0 0 2px #12091d,0 0 15px #8b35ff88;
+}
+.preview-frame .preview-avatar::after{
+ content:"";position:absolute;z-index:1;inset:-14px;pointer-events:none;
+ background:
+  radial-gradient(circle at 50% 0%,#f4d8ff 0 3px,#9d52e8 4px,transparent 7px),
+  radial-gradient(circle at 50% 100%,#e8c6ff 0 3px,#7130b2 4px,transparent 7px),
+  radial-gradient(circle at 0% 50%,#e8c6ff 0 3px,#7130b2 4px,transparent 7px),
+  radial-gradient(circle at 100% 50%,#e8c6ff 0 3px,#7130b2 4px,transparent 7px),
+  linear-gradient(135deg,transparent 42%,#d8a5ff 48%,#5b258b 52%,transparent 58%) left top/15px 15px no-repeat,
+  linear-gradient(225deg,transparent 42%,#d8a5ff 48%,#5b258b 52%,transparent 58%) right top/15px 15px no-repeat,
+  linear-gradient(45deg,transparent 42%,#d8a5ff 48%,#5b258b 52%,transparent 58%) left bottom/15px 15px no-repeat,
+  linear-gradient(315deg,transparent 42%,#d8a5ff 48%,#5b258b 52%,transparent 58%) right bottom/15px 15px no-repeat;
+}
+.preview-frame.imperial-gold-frame .preview-avatar::before{background:linear-gradient(145deg,#fff0a8,#b77a19 28%,#3a2510 52%,#f7cf65 76%,#8e5b18) border-box}
+.preview-frame.diamond-crown-frame .preview-avatar::before,.preview-frame.silver-diamond-frame .preview-avatar::before{background:linear-gradient(145deg,#fff,#78dfff 28%,#344d70 52%,#e6fbff 76%,#648dff) border-box}
+.preview-frame.rose-pearl-frame .preview-avatar::before,.preview-frame.pink-sapphire-frame .preview-avatar::before{background:linear-gradient(145deg,#fff0f8,#ff8bcf 28%,#6e2856 52%,#ffe4f1 76%,#b84c9a) border-box}
+.preview-frame.royal-ruby-frame .preview-avatar::before,.preview-frame.ruby-frame .preview-avatar::before{background:linear-gradient(145deg,#ffd0a7,#ff365d 28%,#57132a 52%,#ffb0a7 76%,#9b263f) border-box}
+.preview-frame.ice-frame .preview-avatar::before{background:linear-gradient(145deg,#fff,#a9efff 28%,#244a72 52%,#d8fbff 76%,#3b9dff) border-box}
+.preview-frame.emerald-frame .preview-avatar::before{background:linear-gradient(145deg,#d8ffe9,#5affb1 28%,#124b39 52%,#b8ffdc 76%,#087e59) border-box}
+.preview-frame.obsidian-frame .preview-avatar::before{background:linear-gradient(145deg,#fff,#8995aa 28%,#171c29 52%,#dce3f4 76%,#596276) border-box}
+.preview-frame.sakura-frame .preview-avatar::before,.preview-frame.rose-glow .preview-avatar::before{background:linear-gradient(145deg,#fff0fa,#ff8acb 28%,#64245d 52%,#ffd6ee 76%,#bb63d7) border-box}
+.preview-frame.cyber-frame .preview-avatar::before{background:linear-gradient(145deg,#f3d8ff,#bd65ff 28%,#201238 52%,#8b35ff 76%,#22eaff) border-box}
