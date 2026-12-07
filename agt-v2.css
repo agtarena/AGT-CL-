@@ -95,3 +95,120 @@ body.agt-v2 {
     transition-duration: .01ms !important;
   }
 }
+
+/* AGT Arena 2.0 — modernização progressiva das páginas de perfil e social */
+body.agt-profile-v2, body.agt-social-v2 {
+  background-color: var(--agt-v2-bg);
+  background-attachment: fixed;
+}
+body.agt-profile-v2 header,
+body.agt-social-v2 header {
+  background: rgba(9,6,17,.88);
+  border-bottom: 1px solid rgba(189,117,255,.32);
+  box-shadow: 0 8px 30px rgba(0,0,0,.22);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+body.agt-profile-v2 main,
+body.agt-social-v2 main {
+  animation: agt-v2-enter .45s ease both;
+}
+body.agt-profile-v2 .panel,
+body.agt-profile-v2 .stat,
+body.agt-social-v2 .panel {
+  border: 1px solid rgba(189,117,255,.25);
+  background: linear-gradient(145deg,rgba(34,22,51,.96),rgba(15,10,24,.96));
+  box-shadow: 0 14px 38px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.025);
+  border-radius: 17px;
+}
+body.agt-profile-v2 .page-title h1,
+body.agt-social-v2 .welcome h1 {
+  letter-spacing: -.04em;
+  text-shadow: 0 0 24px rgba(139,53,255,.38);
+}
+body.agt-profile-v2 .button,
+body.agt-social-v2 .primary-btn {
+  background: linear-gradient(115deg,#7020d3,#963ef0 58%,#b66aff);
+  border: 1px solid rgba(218,184,255,.28);
+  border-radius: 10px;
+  box-shadow: 0 7px 22px rgba(117,36,223,.2);
+  transition: transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+body.agt-profile-v2 .button:hover,
+body.agt-social-v2 .primary-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+  box-shadow: 0 10px 26px rgba(117,36,223,.3);
+}
+body.agt-profile-v2 input,
+body.agt-profile-v2 textarea,
+body.agt-profile-v2 select,
+body.agt-social-v2 input {
+  background-color: #0e0917;
+  border-color: rgba(189,117,255,.25);
+  border-radius: 10px;
+}
+body.agt-profile-v2 input:focus,
+body.agt-profile-v2 textarea:focus,
+body.agt-profile-v2 select:focus,
+body.agt-social-v2 input:focus {
+  border-color: #bd75ff;
+  box-shadow: 0 0 0 3px rgba(139,53,255,.14);
+  outline: none;
+}
+body.agt-profile-v2 .profile-head {
+  gap: 25px;
+}
+body.agt-profile-v2 .avatar-wrap img,
+body.agt-profile-v2 .avatar-placeholder {
+  box-shadow: 0 0 0 5px rgba(139,53,255,.10),0 0 30px rgba(139,53,255,.38);
+}
+body.agt-profile-v2 .performance-card,
+body.agt-profile-v2 .patent-panel,
+body.agt-profile-v2 .achievement,
+body.agt-profile-v2 .podium-card {
+  border-radius: 15px;
+}
+body.agt-social-v2 .layout {
+  gap: 20px;
+}
+body.agt-social-v2 .community-panel {
+  background: linear-gradient(150deg,rgba(35,22,52,.98),rgba(14,10,22,.98));
+}
+body.agt-social-v2 .search-box,
+body.agt-social-v2 #chat-area {
+  border-color: rgba(189,117,255,.26);
+  box-shadow: inset 0 1px rgba(255,255,255,.025);
+}
+body.agt-social-v2 .message {
+  border-color: rgba(189,117,255,.2);
+  box-shadow: 0 5px 15px rgba(0,0,0,.12);
+}
+body.agt-social-v2 .message.mine {
+  background: linear-gradient(120deg,rgba(104,48,166,.42),rgba(59,30,91,.62));
+  border-color: rgba(189,117,255,.38);
+}
+body.agt-social-v2 .tab.active,
+body.agt-social-v2 .main-tab.active {
+  box-shadow: 0 0 18px rgba(139,53,255,.2);
+}
+body.agt-profile-v2 a:focus-visible,
+body.agt-profile-v2 button:focus-visible,
+body.agt-profile-v2 input:focus-visible,
+body.agt-social-v2 a:focus-visible,
+body.agt-social-v2 button:focus-visible,
+body.agt-social-v2 input:focus-visible {
+  outline: 2px solid #d8b0ff;
+  outline-offset: 3px;
+}
+@keyframes agt-v2-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 700px) {
+  body.agt-profile-v2 main, body.agt-social-v2 main { width: min(100% - 24px,1200px); }
+  body.agt-profile-v2 .panel, body.agt-social-v2 .panel { border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.agt-profile-v2 main, body.agt-social-v2 main { animation: none; }
+}
