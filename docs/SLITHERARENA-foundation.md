@@ -10,7 +10,7 @@ The platform is independent and must not imply that it is an official Slither.io
 
 ## Brazilian server scope
 
-The initial competitive scope requested by the owner is three Brazilian rooms. The IDs appear to be **5196, 5671, and 9119** based on the live server listing viewed during planning. Confirm these identifiers with the owner before enforcing them in production.
+The initial competitive scope requested by the owner is three Brazilian rooms. The owner has explicitly confirmed that the three competitive rooms are **5196, 5671, and 9119**. These are the only rooms that contribute to clan competition points.
 
 Only these approved rooms contribute to the national clan competition unless the owner explicitly changes the rules. The live server directory may show other Brazilian rooms as informational data, but their scores must not enter the three-room clan competition.
 
@@ -97,7 +97,7 @@ The actual score formula, duplicate handling, player identity matching, clan mem
 ## Delivery stages
 
 1. Obtain written authorization and API/feed documentation.
-2. Confirm the three room IDs (currently understood as 5196, 5671, and 9119), data fields, update frequency, permitted retention, attribution, and display rules.
+2. Use the owner-confirmed room IDs 5196, 5671, and 9119; confirm data fields, update frequency, permitted retention, attribution, and display rules.
 3. Finalize schema and security policies in a separate SLITHERARENA namespace.
 4. Implement and test ingestion using provider-approved sample payloads.
 5. Build SLITHERARENA as the root homepage and move AGT into a protected subarea only after migration tests and rollback preparation.
@@ -106,7 +106,7 @@ The actual score formula, duplicate handling, player identity matching, clan mem
 
 ## Current status
 
-- Public visual preview exists at `brasil/index.html`; it is an early concept, not yet the final root homepage.
+- Public visual preview exists at `brasil/index.html`; it is an early concept, not yet the final root homepage. The three clan-competition rooms (5196, 5671, 9119) are owner-confirmed and shown as pending data-source connection.
 - Planning document is maintained on branch `feature/slitherarena-foundation` and PR #3.
 - This document is planning only. No Supabase schema, Edge Function, secret, AGT ranking, or payment integration is changed by this plan.
 - Authorization request to `team@slither.io` has been sent; awaiting reply.
