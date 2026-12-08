@@ -52,7 +52,7 @@ class _DashboardPageState extends State<DashboardPage>{
  }
  @override void dispose(){composer.dispose();if(realtime!=null)db.removeChannel(realtime!);super.dispose();}
  @override Widget build(BuildContext context)=>DefaultTabController(length:3,child:Scaffold(
-  appBar:AppBar(title:const Text('AGT CALL',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:1.2)),actions:[if(isAdmin)IconButton(tooltip:'Administrar membros',onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const AdminMembersPage())),icon:const Icon(Icons.admin_panel_settings,color:Color(0xFFBD75FF))),IconButton(tooltip:'Sair',onPressed:()=>db.auth.signOut(),icon:const Icon(Icons.logout))],bottom:const TabBar(tabs:[Tab(icon:Icon(Icons.forum),text:'GERAL'),Tab(icon:Icon(Icons.people_alt),text:'AMIGOS'),Tab(icon:Icon(Icons.headset_mic),text:'VOZ')])),
+  appBar:AppBar(title:const Text('AGT CALL',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:1.2)),actions:[if(widget.isAdmin)IconButton(tooltip:'Administrar membros',onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const AdminMembersPage())),icon:const Icon(Icons.admin_panel_settings,color:Color(0xFFBD75FF))),IconButton(tooltip:'Sair',onPressed:()=>db.auth.signOut(),icon:const Icon(Icons.logout))],bottom:const TabBar(tabs:[Tab(icon:Icon(Icons.forum),text:'GERAL'),Tab(icon:Icon(Icons.people_alt),text:'AMIGOS'),Tab(icon:Icon(Icons.headset_mic),text:'VOZ')])),
   body:TabBarView(children:[_general(),const FriendsPage(),const VoiceRoomsPage()])
  ));
 }
