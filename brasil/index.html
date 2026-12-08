@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090611">
 <meta name="description" content="Plataforma brasileira de rankings, servidores, jogadores e clãs de Slither.io.">
-<title>ARENA BR | Rankings brasileiros</title>
+<title>SLITHERARENA | Rankings brasileiros</title>
 <style>
 :root{color-scheme:dark;--bg:#090611;--panel:#14101e;--panel2:#1b1428;--line:#35234b;--purple:#8b35ff;--neon:#bd75ff;--lilac:#e1c4ff;--white:#f8f6fc;--muted:#a69bb5;--gold:#e6bd58;--silver:#c8d0dc;--green:#61e6a6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#35135c 0,transparent 42%),radial-gradient(ellipse at 100% 20%,#1d1230 0,transparent 32%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
@@ -26,7 +26,7 @@ footer{border-top:1px solid #2b1d39;padding:23px 0 32px;color:#7e718b;font-size:
 </head>
 <body>
 <header class="topbar"><div class="shell topinner">
-<a class="brand" href="./"><span class="brandmark">BR</span><span>ARENA <span class="gradient">BR</span><small>RANKINGS • CLÃS • SERVIDORES</small></span></a>
+<a class="brand" href="./"><span class="brandmark">BR</span><span>SLITHER<span class="gradient">ARENA</span><small>RANKINGS • CLÃS • SERVIDORES</small></span></a>
 <nav class="nav" id="nav"><a class="active" href="#inicio">Visão geral</a><a href="#rankings">Rankings</a><a href="#servidores">Servidores</a><a href="#clans">Clãs</a><a class="agtlink" href="../index.html">Área exclusiva AGT ↗</a></nav>
 <button class="mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
 </div></header>
@@ -62,18 +62,18 @@ footer{border-top:1px solid #2b1d39;padding:23px 0 32px;color:#7e718b;font-size:
 <section id="servidores">
 <div class="section-head"><div><h2>Servidores brasileiros</h2><p>Estado da conexão e atividade por servidor.</p></div></div>
 <div class="content-grid">
-<div class="panel"><div class="panel-head"><strong>Lista de servidores</strong><span>MONITORAMENTO</span></div><div class="empty"><div class="empty-icon">◎</div><strong>Nenhum servidor conectado ainda</strong><p>Os servidores serão listados quando identificarmos endpoints e permissões de acesso confiáveis. Não exibiremos status online sem uma verificação real.</p></div></div>
+<div class="panel"><div class="panel-head"><strong>Lista de servidores</strong><span>MONITORAMENTO</span></div><div style="padding:14px;display:grid;gap:10px"><div class="server"><div><strong>Sala 5196</strong><small>Incluída na pontuação dos clãs • Brasil</small></div><span class="pill wait">Fonte pendente</span></div><div class="server"><div><strong>Sala 5671</strong><small>Incluída na pontuação dos clãs • Brasil</small></div><span class="pill wait">Fonte pendente</span></div><div class="server"><div><strong>Sala 9119</strong><small>Incluída na pontuação dos clãs • Brasil</small></div><span class="pill wait">Fonte pendente</span></div><p style="margin:5px 2px 3px;color:#9b8eaa;font-size:10px;line-height:1.6">Estas são as três salas oficiais da competição de clãs definida para a SLITHERARENA. A exibição de jogadores, partidas e status ao vivo será ativada somente após a integração de uma fonte autorizada.</p></div></div>
 <aside class="panel"><div class="panel-head"><strong>Estado da coleta</strong><span>INTEGRAÇÃO</span></div><div style="padding:13px"><div class="server"><div><strong>Recebimento de partidas</strong><small>API autorizada não configurada</small></div><span class="pill wait">Pendente</span></div><div class="server" style="margin-top:9px"><div><strong>Validação anti-duplicidade</strong><small>Regra prevista no backend</small></div><span class="pill">Planejado</span></div><div class="server" style="margin-top:9px"><div><strong>Atualização dos rankings</strong><small>Banco e atualização em tempo real</small></div><span class="pill">Planejado</span></div></div></aside>
 </div>
 </section>
 <section id="clans">
 <div class="section-head"><div><h2>Clãs em destaque</h2><p>Classificação coletiva com base nos resultados válidos dos membros.</p></div></div>
-<div class="panel"><div class="empty"><div class="empty-icon">♜</div><strong>Ranking de clãs será ativado junto à coleta de partidas</strong><p>Os jogadores poderão associar seus perfis a clãs. A pontuação coletiva será calculada a partir das partidas validadas, sem depender de lançamentos manuais.</p></div></div>
+<div class="panel"><div class="empty"><div class="empty-icon">♜</div><strong>Ranking de clãs será ativado junto à coleta de partidas</strong><p>Os jogadores poderão associar seus perfis a clãs. A pontuação coletiva será calculada exclusivamente com partidas válidas das salas 5196, 5671 e 9119, sem depender de lançamentos manuais.</p></div></div>
 </section>
-<div class="notice"><div style="font-size:18px">⚑</div><div><b>Integridade dos dados em primeiro lugar</b><p>Esta prévia não está conectada aos servidores e não representa dados ao vivo. A coleta só será ativada após confirmação de uma interface autorizada. Chaves privadas permanecerão no backend, nunca no navegador.</p></div></div>
+<div class="notice"><div style="font-size:18px">⚑</div><div><b>Integridade dos dados em primeiro lugar</b><p>Esta prévia não está conectada aos servidores e não representa dados ao vivo. A coleta só será ativada após confirmação de uma interface autorizada. Para a pontuação de clãs, somente as salas 5196, 5671 e 9119 serão consideradas. Chaves privadas permanecerão no backend, nunca no navegador.</p></div></div>
 <section class="agt-card"><div><div class="eyebrow gold">Núcleo exclusivo</div><h2>AGT Arena <span class="gold">• Área oficial do clã</span></h2><p>A plataforma geral terá espaço para toda a comunidade brasileira. O clã AGT continuará com sua área própria, membros, rankings internos, recrutamento, perfis, loja e recursos exclusivos.</p></div><a href="../index.html">Entrar na área AGT ↗</a></section>
 </main>
-<footer><div class="shell footerinner"><span>ARENA BR • Projeto em desenvolvimento</span><span>Uma plataforma independente para a comunidade brasileira.</span></div></footer>
+<footer><div class="shell footerinner"><span>SLITHERARENA • Projeto em desenvolvimento</span><span>Portal independente da comunidade brasileira de Slither.io.</span></div></footer>
 <script>
 const nav=document.getElementById('nav'),menu=document.getElementById('mobileMenu');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
