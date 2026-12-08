@@ -133,3 +133,33 @@ class _VoiceRoomsPageState extends State<VoiceRoomsPage>{
   ...rooms.map((r)=>Card(child:ListTile(leading:const Icon(Icons.headset_mic,color:Color(0xFFBD75FF)),title:Text(r['title'].toString()),subtitle:const Text('Sala de voz do clã'),trailing:TextButton(onPressed:connecting||activeRoom!=null?null:()=>_join(r['id'].toString(),r['title'].toString()),child:const Text('ENTRAR')))))
  ]);
 }
+
+class AdminMembersPage extends StatefulWidget {
+ const AdminMembersPage({super.key});
+ @override State<AdminMembersPage> createState()=>_AdminMembersPageState();
+}
+class _AdminMembersPageState extends State<AdminMembersPage>{
+ final db=Supabase.instance.client;
+ List<Map<String,dynamic>> members=[];
+ bool loading=true,allowed=false;
+ @override void initState(){super.initState();_load();}
+ Future<void> _load()async{
+  try{
+   final a=await db.from('agt_call_admins').select('user_id').eq('user_id',db.auth.currentUser!.id).maybeSingle();
+   if(a==null){if(mounted)setState(()=>loading=false);return;}
+   final r=await db.from('agt_call_members').select('user_id,nick,status,requested_at').order('requested_at',ascending:false).limit(300);
+   if(mounted)setState(()=>{allowed=true,members=List<Map<String,dynamic>>.from(r),loading=false});
+  }catch(_){if(mounted)setState(()=>loading=false);}
+ }
+ Future<void> _set(String id,String status)async{
+  try{await db.from('agt_call_members').update({'status':status,'reviewed_at':DateTime.now().toUtc().toIso8601String(),'reviewed_by':db.auth.currentUser!.id}).eq('user_id',id);await _load();}
+  catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Não foi possível atualizar membro.')));}
+ }
+ @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('ADMINISTRAÇÃO AGT')),body:loading?const Center(child:CircularProgressIndicator()):!allowed?const Center(child:Text('Acesso exclusivo do administrador.')):RefreshIndicator(onRefresh:_load,child:ListView(padding:const EdgeInsets.all(12),children:members.map((m){final status=m['status'].toString();return Card(child:ListTile(title:Text(m['nick'].toString()),subtitle:Text(status.toUpperCase()),trailing:Wrap(children:[
+  if(status=='pending')IconButton(onPressed:()=>_set(m['user_id'].toString(),'approved'),icon:const Icon(Icons.check_circle,color:Colors.green)),
+  if(status=='pending')IconButton(onPressed:()=>_set(m['user_id'].toString(),'rejected'),icon:const Icon(Icons.cancel,color:Colors.redAccent)),
+  if(status=='approved')IconButton(onPressed:()=>_set(m['user_id'].toString(),'blocked'),icon:const Icon(Icons.block,color:Colors.redAccent)),
+  if(status=='blocked'||status=='rejected')IconButton(onPressed:()=>_set(m['user_id'].toString(),'approved'),icon:const Icon(Icons.lock_open,color:Colors.green)),
+ ])));}).toList())));
+}
+
