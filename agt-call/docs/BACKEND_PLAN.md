@@ -1,33 +1,33 @@
-# AGT CALL — plano de backend isolado
+# AGT CALL — backend isolado
 
-## Regra principal
-O aplicativo é separado do site. Não alterar as páginas, políticas, tabelas, funções, pagamentos ou autenticação já usados pelo AGT Arena/AGT Social.
+## Proteção da AGT Arena
+O aplicativo usa tabelas próprias com prefixo `agt_call_`. Não altera páginas, pagamentos, autenticação, tabelas ou funções existentes do site.
 
-## Auditoria inicial (somente leitura)
-- Projeto Supabase ativo: `lbknsgfpfxkvypkxbcmy`.
-- A chave `sb_publishable` usada pelo site está ativa e é apropriada para cliente público. Nunca usar service_role/secret no APK.
-- O banco já possui tabelas sociais (`profiles`, `friend_requests`, `friendships`, `conversations`, `conversation_members`, `messages`, `call_rooms`, `call_participants`, `call_signals`, `call_invites`).
-- As políticas atuais dessas tabelas verificam autenticação e/ou participação, mas não verificam aprovação específica no AGT CALL. Portanto, o APK não deve consumir essas tabelas diretamente como se fossem exclusivas do clã.
-- Todas as tabelas sociais existentes listadas na auditoria estão com RLS habilitado. Não foram alteradas.
+## Implementado
+- `agt_call_admins`: lista fechada de administradores.
+- `agt_call_members`: pedido e status de associação (`pending`, `approved`, `rejected`, `blocked`).
+- `agt_call_channels`: canal inicial `GERAL AGT`.
+- `agt_call_messages`: mensagens de texto do canal geral.
+- RLS habilitado nas quatro tabelas.
+- A solicitação só pode ser criada pelo próprio usuário autenticado e nasce pendente.
+- Só um usuário já cadastrado em `agt_call_admins` pode aprovar/rejeitar/alterar status.
+- Só membros aprovados leem canais e mensagens ou enviam mensagens.
+- Mensagens do canal geral entram na publicação Realtime.
+- Nenhum administrador inicial foi cadastrado ainda: a identidade do proprietário precisa ser confirmada explicitamente.
 
-## Estratégia para não mexer no site
-Criar um conjunto isolado de tabelas com prefixo `agt_call_` para o aplicativo. A primeira etapa será `agt_call_admins` e `agt_call_members`. Depois, mensagens, amizades, grupos e sinalização de chamadas também terão tabelas próprias do AGT CALL, protegidas por RLS que exige membro aprovado.
+## Aplicativo
+- Login usa a conta Supabase Auth existente.
+- Depois do login, o app consulta a associação no servidor.
+- Usuário sem cadastro pode solicitar entrada.
+- Usuário pendente/rejeitado/bloqueado não acessa o chat.
+- Administrador vê pedidos pendentes e pode aprovar/rejeitar.
+- Membros aprovados abrem o canal GERAL AGT com histórico e atualização em tempo real.
 
-## Administração
-- Um único administrador inicial: o proprietário do AGT CALL.
-- Apenas esse administrador poderá aprovar, bloquear, revogar ou remover membros.
-- Nenhum usuário poderá se promover a administrador ou aprovar a própria entrada.
-- O ID do administrador precisa ser confirmado antes de inserir o registro inicial. Não presumir que o registro de administrador já existente no AGT Arena é o mesmo dono do novo app.
+## Ainda não implementado
+- Mensagens privadas, lista/solicitações de amizade, anexos e áudio.
+- Voz e salas de voz: requerem infraestrutura de mídia e emissão segura de token LiveKit no servidor.
+- Notificações, chamadas em segundo plano, overlay Android, compartilhamento de tela e gravação/clipes.
+- A aprovação inicial do proprietário está pendente de confirmação de identidade.
 
-## Fluxo de acesso
-1. Usuário entra com a conta existente do AGT Arena (Supabase Auth).
-2. Se ainda não existir associação, pode enviar pedido de acesso.
-3. O pedido fica pendente e o app não libera chats, amigos ou voz.
-4. O administrador aprova ou rejeita.
-5. Somente membros aprovados acessam dados do AGT CALL; bloqueados/revogados perdem o acesso.
-
-## Voz
-A arquitetura de voz será adicionada após a autorização de membros. O cliente nunca conterá chaves secretas do provedor de mídia. Tokens de sala serão emitidos no servidor após validar o membro aprovado.
-
-## Estado
-Este documento é planejamento. Nenhuma tabela, política ou função do Supabase foi criada ou modificada nesta etapa.
+## Custos e segurança
+A chave publishable pode estar no cliente; service_role/secret nunca pode ir para APK ou desktop. O MVP de chat usa o Supabase já existente. Voz em grupo pode exigir SFU/TURN e gerar custos de tráfego; não habilitar sem estimar custos e configurar credenciais server-side.
