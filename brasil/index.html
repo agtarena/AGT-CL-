@@ -18,7 +18,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}.shell{width:min(1240px
 .server-list{display:grid;gap:9px}.server{padding:13px;border:1px solid #30213f;background:#120d1b;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:10px}.server strong{display:block;font-size:11px}.server small{display:block;color:#8f829d;font-size:9px;margin-top:4px}.pill{font-size:9px;font-weight:900;border-radius:20px;padding:6px 9px;color:#e7d9fa;background:#8b35ff1b;border:1px solid #8b35ff55;white-space:nowrap}.pill.wait{color:#f0d58a;background:#e6bd5814;border-color:#9a782d77}
 .notice{margin:22px 0 35px;padding:15px 17px;border:1px solid #735b2d;border-radius:12px;background:linear-gradient(110deg,#30231366,#171020);display:flex;gap:12px;align-items:flex-start}.notice b{display:block;color:#f0d58a;font-size:11px;margin-bottom:4px}.notice p{margin:0;color:#b8a990;font-size:10px;line-height:1.65}
 .agt-card{margin:34px 0 45px;padding:24px;border:1px solid #6d5427;border-radius:18px;background:radial-gradient(ellipse at 100% 0,#6d4a191f,transparent 45%),linear-gradient(120deg,#21192a,#15101c);display:flex;align-items:center;justify-content:space-between;gap:18px}.agt-card h2{margin:8px 0;font-size:22px}.agt-card p{color:#b2a6bc;font-size:11px;line-height:1.7;max-width:650px}.gold{color:#e6c36c}.agt-card a{white-space:nowrap;border:1px solid #9c7a37;background:#3b2a12;color:#f2d88e;border-radius:9px;padding:11px 15px;font-size:11px;font-weight:900}
-footer{border-top:1px solid #2b1d39;padding:23px 0 32px;color:#7e718b;font-size:10px}.footerinner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.demo-ribbon{display:inline-flex;align-items:center;gap:8px;margin-top:5px;padding:8px 11px;border:1px solid #8d6b2f;border-radius:8px;background:#8b642019;color:#f0d58a;font-size:9px;font-weight:900;letter-spacing:.8px}.demo-dot{width:7px;height:7px;border-radius:50%;background:#e6bd58;box-shadow:0 0 9px #e6bd58}.daily-row{display:grid;grid-template-columns:.65fr 1.5fr 1fr 1fr;gap:10px;align-items:center;padding:13px 3px;border-bottom:1px solid #281d33;font-size:11px}.daily-row>b{color:#bd75ff}.daily-row>strong{color:#eee6f7}.daily-row em{font-style:normal;color:#d7c3e9;text-align:right}.team-tag{justify-self:start;border:1px solid #63417d;background:#8b35ff18;color:#d9b5ff;border-radius:6px;padding:4px 7px;font-size:9px;font-weight:900}.daily-row:nth-child(2) em,.daily-row:nth-child(3) em,.daily-row:nth-child(4) em{color:#f0d58a}footer{border-top:1px solid #2b1d39;padding:23px 0 32px;color:#7e718b;font-size:10px}.footerinner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 [hidden]{display:none!important}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.hero-side{min-height:190px}.content-grid{grid-template-columns:1fr}.nav{display:none;position:absolute;top:76px;left:0;right:0;background:#100b18;padding:12px 18px 17px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:12px}.mobile-menu{display:block}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.shell{width:min(100% - 24px,1240px)}.topbar{height:66px}.nav{top:66px}.hero{padding:38px 0 18px}h1{font-size:43px}.lead{font-size:12px}.stats{gap:8px}.statbox{padding:12px}.statbox strong{font-size:21px}.section-head{align-items:flex-start;flex-direction:column}.agt-card{align-items:flex-start;flex-direction:column;padding:19px}.agt-card a{width:100%;text-align:center}.footerinner{flex-direction:column}}
@@ -28,7 +28,7 @@ footer{border-top:1px solid #2b1d39;padding:23px 0 32px;color:#7e718b;font-size:
 .live-servers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.live-server{border:1px solid #49305f;border-radius:15px;background:linear-gradient(155deg,#1c1428,#100c18);overflow:hidden;min-width:0}.live-server header{display:flex;align-items:center;justify-content:space-between;padding:15px;border-bottom:1px solid #342342}.live-server header small{font-size:8px;color:#a58bbd;letter-spacing:1.6px;font-weight:900}.live-server h3{font-size:25px;margin:4px 0 0}.live-state{font-size:9px;color:#e4c67c;background:#e6bd5814;border:1px solid #9a782d55;border-radius:20px;padding:6px 8px;white-space:nowrap}.live-state i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d6a849;margin-right:4px}.server-summary{display:flex;justify-content:space-between;padding:11px 14px 6px;font-size:8px;letter-spacing:1px;color:#887994}.live-player{display:grid;grid-template-columns:23px 1fr auto;gap:8px;align-items:center;padding:11px 14px;border-top:1px solid #281d33;font-size:10px}.live-player b{color:#bd75ff}.live-player span{color:#9b8da8;min-width:0}.live-player em{font-style:normal;color:#8d8098}.live-server footer{padding:10px 14px;background:#0c0812;color:#776984;font-size:8px}
 .daily-table{padding:0 16px 15px}.daily-head{display:grid;grid-template-columns:.65fr 1.5fr 1fr 1fr;gap:10px;padding:13px 3px;border-bottom:1px solid #38264a;color:#9f8dad;font-size:8px;letter-spacing:1px;font-weight:900}.daily-empty{text-align:center;padding:22px 10px}.daily-empty strong{font-size:12px}.daily-empty p{max-width:480px;margin:8px auto 0;color:#978ba4;font-size:10px;line-height:1.7}
 @media(max-width:850px){.clan-feature{grid-template-columns:1fr}.live-servers{grid-template-columns:1fr 1fr}.live-server:last-child{grid-column:1/-1}}
-@media(max-width:560px){.live-servers{grid-template-columns:1fr}.live-server:last-child{grid-column:auto}.podium{gap:6px;padding:9px}.podium-card{padding:11px 4px 0}.podium-card.first{padding-top:18px}.podium-card .medal{font-size:22px}.podium-card strong{font-size:15px}.clan-row{grid-template-columns:24px 1fr auto}.clan-row span{display:none}.daily-head{grid-template-columns:.55fr 1.3fr .8fr 1fr;font-size:7px;gap:5px}}
+@media(max-width:560px){.daily-row{grid-template-columns:.55fr 1.3fr .8fr 1fr;font-size:9px;gap:5px}.daily-row em{font-size:9px}.live-servers{grid-template-columns:1fr}.live-server:last-child{grid-column:auto}.podium{gap:6px;padding:9px}.podium-card{padding:11px 4px 0}.podium-card.first{padding-top:18px}.podium-card .medal{font-size:22px}.podium-card strong{font-size:15px}.clan-row{grid-template-columns:24px 1fr auto}.clan-row span{display:none}.daily-head{grid-template-columns:.55fr 1.3fr .8fr 1fr;font-size:7px;gap:5px}}
 </style>
 </head>
 <body>
@@ -41,47 +41,55 @@ footer{border-top:1px solid #2b1d39;padding:23px 0 32px;color:#7e718b;font-size:
 <section class="intro" id="inicio">
   <div class="eyebrow">Portal brasileiro de Slither.io</div>
   <h1>SLITHER<span class="gradient">ARENA</span></h1>
-  <p>Clãs no topo. Jogadores em campo. A comunidade brasileira acompanhando cada disputa.</p>
+  <p>Clãs no topo. Jogadores em campo. A comunidade brasileira acompanhando cada disputa.</p><div class="demo-ribbon"><span class="demo-dot"></span> MODO DEMONSTRAÇÃO • TODOS OS NOMES E NÚMEROS SÃO FICTÍCIOS</div>
 </section>
 
 <section id="clans">
   <div class="section-head"><div><h2>🏆 Ranking dos clãs</h2><p>Os clãs mais bem colocados na competição brasileira.</p></div><a class="btn secondary" href="#todos-clas">Ver todos os clãs ↗</a></div>
   <div class="clan-feature">
     <div class="podium">
-      <div class="podium-card second"><div class="medal">🥈</div><small>2º LUGAR</small><strong>—</strong><span>Aguardando dados</span><div class="podium-base">02</div></div>
-      <div class="podium-card first"><div class="medal">🥇</div><small>1º LUGAR</small><strong>—</strong><span>Aguardando dados</span><div class="podium-base">01</div></div>
-      <div class="podium-card third"><div class="medal">🥉</div><small>3º LUGAR</small><strong>—</strong><span>Aguardando dados</span><div class="podium-base">03</div></div>
+      <div class="podium-card second"><div class="medal">🥈</div><small>2º LUGAR</small><strong>VTX</strong><span>Vortex Esports</span><div class="podium-base">8.940 pts</div></div>
+      <div class="podium-card first"><div class="medal">🥇</div><small>1º LUGAR</small><strong>BRX</strong><span>Brasil Xtreme</span><div class="podium-base">12.680 pts</div></div>
+      <div class="podium-card third"><div class="medal">🥉</div><small>3º LUGAR</small><strong>NXG</strong><span>Next Generation</span><div class="podium-base">7.315 pts</div></div>
     </div>
     <div class="clan-list" id="todos-clas">
       <div class="clan-list-head"><b>TOP 5 CLÃS</b><span>PONTOS DA COMPETIÇÃO</span></div>
-      <div class="clan-row"><b class="place">04</b><strong>—</strong><span>4º colocado</span><em>— pts</em></div>
-      <div class="clan-row"><b class="place">05</b><strong>—</strong><span>5º colocado</span><em>— pts</em></div>
-      <p class="pending-copy">Classificação será preenchida com resultados válidos das salas 5196, 5671 e 9119. Nenhum clã ou ponto fictício será exibido.</p>
+      <div class="clan-row"><b class="place">04</b><strong>AGT</strong><span>Alpha Gaming Team</span><em>6.890 pts</em></div>
+      <div class="clan-row"><b class="place">05</b><strong>FZN</strong><span>Frozen Clan</span><em>5.470 pts</em></div>
+      <p class="pending-copy">Pontuações e clãs fictícios para demonstrar a classificação. Na versão real, só partidas válidas das salas 5196, 5671 e 9119 contam para a disputa.</p>
     </div>
   </div>
 </section>
 
 <section id="servidores">
-  <div class="section-head"><div><h2>Servidores ao vivo</h2><p>Veja quem está jogando em cada uma das três salas da competição.</p></div><span class="pill wait">Conexão pendente</span></div>
+  <div class="section-head"><div><h2>Servidores ao vivo</h2><p>Veja quem está jogando em cada uma das três salas da competição.</p></div><span class="pill wait">DEMONSTRAÇÃO • DADOS FICTÍCIOS</span></div>
   <div class="live-servers">
-    <article class="live-server"><header><div><small>SALA BRASILEIRA</small><h3>5196</h3></div><span class="live-state"><i></i> Aguardando</span></header><div class="server-summary"><span>JOGADOR</span><span>PONTUAÇÃO</span></div><div class="live-player"><b>01</b><span>Ranking ao vivo indisponível</span><em>—</em></div><div class="live-player"><b>02</b><span>Conecte a fonte de dados</span><em>—</em></div><div class="live-player"><b>03</b><span>para visualizar jogadores</span><em>—</em></div><footer>Atualização automática após integração</footer></article>
-    <article class="live-server"><header><div><small>SALA BRASILEIRA</small><h3>5671</h3></div><span class="live-state"><i></i> Aguardando</span></header><div class="server-summary"><span>JOGADOR</span><span>PONTUAÇÃO</span></div><div class="live-player"><b>01</b><span>Ranking ao vivo indisponível</span><em>—</em></div><div class="live-player"><b>02</b><span>Conecte a fonte de dados</span><em>—</em></div><div class="live-player"><b>03</b><span>para visualizar jogadores</span><em>—</em></div><footer>Atualização automática após integração</footer></article>
-    <article class="live-server"><header><div><small>SALA BRASILEIRA</small><h3>9119</h3></div><span class="live-state"><i></i> Aguardando</span></header><div class="server-summary"><span>JOGADOR</span><span>PONTUAÇÃO</span></div><div class="live-player"><b>01</b><span>Ranking ao vivo indisponível</span><em>—</em></div><div class="live-player"><b>02</b><span>Conecte a fonte de dados</span><em>—</em></div><div class="live-player"><b>03</b><span>para visualizar jogadores</span><em>—</em></div><footer>Atualização automática após integração</footer></article>
+    <article class="live-server"><header><div><small>SALA BRASILEIRA</small><h3>5196</h3></div><span class="live-state"><i></i> Simulado</span></header><div class="server-summary"><span>JOGADOR</span><span>PONTUAÇÃO</span></div><div class="live-player"><b>01</b><span>QuikBR <small>• BRX</small></span><em>124.850</em></div><div class="live-player"><b>02</b><span>LeviSnake <small>• AGT</small></span><em>98.420</em></div><div class="live-player"><b>03</b><span>NevesX <small>• VTX</small></span><em>87.190</em></div><div class="live-player"><b>04</b><span>SouzaPlay <small>• NXG</small></span><em>75.630</em></div><div class="live-player"><b>05</b><span>DarkBraz <small>• FZN</small></span><em>68.210</em></div><footer>5 jogadores de exemplo • placar fictício</footer></article>
+    <article class="live-server"><header><div><small>SALA BRASILEIRA</small><h3>5671</h3></div><span class="live-state"><i></i> Simulado</span></header><div class="server-summary"><span>JOGADOR</span><span>PONTUAÇÃO</span></div><div class="live-player"><b>01</b><span>ViniRush <small>• VTX</small></span><em>116.730</em></div><div class="live-player"><b>02</b><span>AGT_Matheus <small>• AGT</small></span><em>102.540</em></div><div class="live-player"><b>03</b><span>BrunaSlither <small>• BRX</small></span><em>91.880</em></div><div class="live-player"><b>04</b><span>GhostBR <small>• NXG</small></span><em>79.450</em></div><div class="live-player"><b>05</b><span>FrostKing <small>• FZN</small></span><em>63.970</em></div><footer>5 jogadores de exemplo • placar fictício</footer></article>
+    <article class="live-server"><header><div><small>SALA BRASILEIRA</small><h3>9119</h3></div><span class="live-state"><i></i> Simulado</span></header><div class="server-summary"><span>JOGADOR</span><span>PONTUAÇÃO</span></div><div class="live-player"><b>01</b><span>RafaKing <small>• BRX</small></span><em>132.410</em></div><div class="live-player"><b>02</b><span>VortexLeo <small>• VTX</small></span><em>109.360</em></div><div class="live-player"><b>03</b><span>QuikBR <small>• BRX</small></span><em>96.740</em></div><div class="live-player"><b>04</b><span>AGT_Zero <small>• AGT</small></span><em>83.920</em></div><div class="live-player"><b>05</b><span>LuaNova <small>• NXG</small></span><em>71.580</em></div><footer>5 jogadores de exemplo • placar fictício</footer></article>
   </div>
 </section>
 
 <section id="rankings">
-  <div class="section-head"><div><h2>Ranking de jogadores</h2><p>Pontuação individual conquistada durante o dia.</p></div><span class="pill">RANKING DIÁRIO</span></div>
+  <div class="section-head"><div><h2>Ranking de jogadores</h2><p>Pontuação individual conquistada durante o dia.</p></div><span class="pill">RANKING DIÁRIO • DEMO</span></div>
   <div class="panel">
     <div class="panel-head"><strong>Classificação individual de hoje</strong><span>PONTOS DO DIA • BRASIL</span></div>
     <div class="daily-table">
       <div class="daily-head"><span>POSIÇÃO</span><span>JOGADOR</span><span>CLÃ</span><span>PONTOS HOJE</span></div>
-      <div class="daily-empty"><div class="empty-icon">✧</div><strong>Ranking diário aguardando dados</strong><p>Os pontos de cada jogador serão somados a partir das partidas válidas registradas hoje. A classificação será atualizada automaticamente após a conexão da fonte autorizada.</p></div>
+      <div class="daily-row"><b>🥇 01</b><strong>RafaKing</strong><span class="team-tag">BRX</span><em>2.840 pts</em></div>
+      <div class="daily-row"><b>🥈 02</b><strong>QuikBR</strong><span class="team-tag">BRX</span><em>2.615 pts</em></div>
+      <div class="daily-row"><b>🥉 03</b><strong>LeviSnake</strong><span class="team-tag">AGT</span><em>2.390 pts</em></div>
+      <div class="daily-row"><b>04</b><strong>ViniRush</strong><span class="team-tag">VTX</span><em>2.175 pts</em></div>
+      <div class="daily-row"><b>05</b><strong>AGT_Matheus</strong><span class="team-tag">AGT</span><em>1.960 pts</em></div>
+      <div class="daily-row"><b>06</b><strong>NevesX</strong><span class="team-tag">VTX</span><em>1.825 pts</em></div>
+      <div class="daily-row"><b>07</b><strong>BrunaSlither</strong><span class="team-tag">BRX</span><em>1.740 pts</em></div>
+      <div class="daily-row"><b>08</b><strong>GhostBR</strong><span class="team-tag">NXG</span><em>1.590 pts</em></div>
+      <p class="pending-copy">Ranking e pontuações fictícios para visualizar o layout. A classificação real será calculada com dados autorizados.</p>
     </div>
   </div>
 </section>
 
-<div class="notice"><div style="font-size:18px">⚑</div><div><b>Integridade dos dados em primeiro lugar</b><p>Esta prévia não está conectada aos servidores e não representa dados ao vivo. A coleta só será ativada após confirmação de uma interface autorizada. Para a pontuação de clãs, somente as salas 5196, 5671 e 9119 serão consideradas. Chaves privadas permanecerão no backend, nunca no navegador.</p></div></div>
+<div class="notice"><div style="font-size:18px">⚑</div><div><b>Ambiente de demonstração — não são resultados reais</b><p>Todos os clãs, jogadores, pontuações e estados de servidor desta página foram inventados apenas para demonstrar a plataforma em funcionamento. A versão oficial só receberá dados após a confirmação de uma fonte autorizada. Na competição real, somente as salas 5196, 5671 e 9119 contarão para os pontos dos clãs.</p></div></div>
 <section class="agt-card"><div><div class="eyebrow gold">Núcleo exclusivo</div><h2>AGT Arena <span class="gold">• Área oficial do clã</span></h2><p>A plataforma geral terá espaço para toda a comunidade brasileira. O clã AGT continuará com sua área própria, membros, rankings internos, recrutamento, perfis, loja e recursos exclusivos.</p></div><a href="../index.html">Entrar na área AGT ↗</a></section>
 </main>
 <footer><div class="shell footerinner"><span>SLITHERARENA • Projeto em desenvolvimento</span><span>Portal independente da comunidade brasileira de Slither.io.</span></div></footer>
