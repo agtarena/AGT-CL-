@@ -5,6 +5,9 @@ Aplicativo independente de comunicação para membros autorizados do Clã AGT.
 ## Objetivo
 Construir um cliente multiplataforma Flutter para Android, iOS, Windows, macOS e Web, usando a mesma autenticação Supabase da AGT Arena.
 
+## Build de prévia Android
+O workflow GitHub Actions `AGT CALL multiplatform builds` compila o APK Android de prévia usando a URL e a chave publishable pública já utilizadas pelo AGT Social. O APK de prévia permite validar login e interface; não libera áreas privadas enquanto a autorização de membros não estiver pronta.
+
 ## Estado desta fundação
 - Projeto Flutter inicial criado.
 - Tema visual AGT (preto e roxo).
