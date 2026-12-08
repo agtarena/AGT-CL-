@@ -24,7 +24,7 @@ class AgtCallApp extends StatelessWidget {
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: background,
-        colorScheme: const ColorScheme.dark(
+        colorScheme: ColorScheme.dark(
           primary: purple,
           secondary: neon,
           surface: surface,
