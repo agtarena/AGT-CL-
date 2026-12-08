@@ -19,7 +19,7 @@
 - Edge Function `agt-call-livekit-token`, com JWT obrigatório, validação de membro aprovado e validação de participação ativa antes de emitir token LiveKit.
 
 ## Funcionalidades no aplicativo
-- Abas GERAL, AMIGOS e VOZ.
+- Abas GERAL, AMIGOS e VOZ; painel administrativo para aprovar, rejeitar, bloquear e liberar membros.
 - Chat geral com histórico e atualização em tempo real.
 - Busca de membros, envio e resposta a pedidos de amizade.
 - Abertura de conversa direta entre amigos e mensagens privadas em tempo real.
@@ -35,7 +35,7 @@ Esses valores são obtidos ao criar um projeto LiveKit Cloud (ou servidor LiveKi
 
 ## Ainda não concluído / validação necessária
 - Teste ponta a ponta em aparelhos Android reais e com dois usuários.
-- Grupos de texto: RPC de criação está pronta; falta fluxo completo de interface/seleção de participantes.
+- Grupos de texto: criação pela interface com seleção de amigos; chat de grupo usa a mesma tela de mensagens privadas.
 - Convites e chamadas individuais recebidas, notificações push e reconexão automática.
 - Voz em segundo plano, overlay Android e continuidade durante o AGT MOD.
 - iOS ReplayKit/compartilhamento de tela, gravação e clipes.
