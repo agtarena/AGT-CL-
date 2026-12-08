@@ -27,7 +27,10 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - name: Build Android APK preview
-        run: flutter build apk --release
+        run: >-
+          flutter build apk --release
+          --dart-define=SUPABASE_URL=https://lbknsgfpfxkvypkxbcmy.supabase.co
+          --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_HMTbt0R6ffjBExr_kdCYDA_xmnU6xXA
       - uses: actions/upload-artifact@v4
         with:
           name: agt-call-android-apk
