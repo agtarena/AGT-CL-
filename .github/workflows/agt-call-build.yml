@@ -1,0 +1,103 @@
+name: AGT CALL multiplatform builds
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "agt-call/**"
+      - ".github/workflows/agt-call-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agt-call
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate Android and shared platform runners
+        run: flutter create --platforms=android,ios,windows,macos,web .
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: Build Android APK preview
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agt-call-android-apk
+          path: agt-call/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: agt-call
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate Windows runner
+        run: flutter create --platforms=windows .
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build windows --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agt-call-windows
+          path: agt-call/build/windows/x64/runner/Release/
+
+  apple:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: agt-call
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate Apple runners
+        run: flutter create --platforms=ios,macos .
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: Build iOS unsigned preview
+        run: flutter build ios --release --no-codesign
+      - name: Build macOS
+        run: flutter build macos --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agt-call-apple-builds
+          path: |
+            agt-call/build/ios/iphoneos/Runner.app
+            agt-call/build/macos/Build/Products/Release/AGT CALL.app
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agt-call
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate web runner
+        run: flutter create --platforms=web .
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build web --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agt-call-web
+          path: agt-call/build/web/
