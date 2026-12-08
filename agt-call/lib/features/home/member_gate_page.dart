@@ -14,6 +14,7 @@ class _MemberGatePageState extends State<MemberGatePage> {
   final _supabase = Supabase.instance.client;
   Map<String, dynamic>? _membership;
   List<Map<String, dynamic>> _pending = [];
+  List<Map<String, dynamic>> _members = [];
   bool _admin = false;
   bool _loading = true;
   bool _sending = false;
@@ -35,6 +36,8 @@ class _MemberGatePageState extends State<MemberGatePage> {
       if (adminRow != null) {
         final rows = await _supabase.from('agt_call_members').select('user_id,nick,status,requested_at').eq('status', 'pending').order('requested_at');
         pending = List<Map<String, dynamic>>.from(rows);
+        final allRows = await _supabase.from('agt_call_members').select('user_id,nick,status,requested_at').order('requested_at', ascending: false).limit(200);
+        _members = List<Map<String, dynamic>>.from(allRows);
       }
       if (!mounted) return;
       setState(() { _admin = adminRow != null; _membership = member; _pending = pending; _loading = false; });
@@ -125,6 +128,22 @@ class _MemberGatePageState extends State<MemberGatePage> {
                     ]),
                   ),
                 )),
+                const SizedBox(height: 22),
+                const Text('GERENCIAR MEMBROS', style: TextStyle(color: Color(0xFFBD75FF), fontWeight: FontWeight.w900)),
+                ..._members.map((item) {
+                  final memberStatus = item['status']?.toString() ?? '';
+                  if (memberStatus == 'pending') return const SizedBox.shrink();
+                  final blocked = memberStatus == 'blocked';
+                  return Card(child: ListTile(
+                    title: Text(item['nick']?.toString() ?? 'Membro AGT'),
+                    subtitle: Text(memberStatus.toUpperCase()),
+                    trailing: IconButton(
+                      tooltip: blocked ? 'Liberar membro' : 'Bloquear membro',
+                      onPressed: () => _review(item['user_id'].toString(), blocked ? 'approved' : 'blocked'),
+                      icon: Icon(blocked ? Icons.lock_open : Icons.block, color: blocked ? Colors.green : Colors.redAccent),
+                    ),
+                  ));
+                }),
               ],
             ],
           ),
