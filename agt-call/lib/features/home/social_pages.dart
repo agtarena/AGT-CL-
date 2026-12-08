@@ -42,6 +42,24 @@ class _FriendsPageState extends State<FriendsPage> {
     try{await db.rpc('agt_call_respond_friend_request',params:{'p_request_id':id,'p_accept':accept});await _load();}
     catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Não foi possível responder.')));}
   }
+  Future<void> _createGroup() async {
+    if(friends.isEmpty){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Adicione amigos antes de criar um grupo.')));return;}
+    final title=TextEditingController(text:'Grupo AGT');
+    final selected=<String>{};
+    final result=await showDialog<Map<String,dynamic>>(context:context,builder:(ctx)=>StatefulBuilder(builder:(ctx,setDialog)=>AlertDialog(
+      title:const Text('Novo grupo'),
+      content:SizedBox(width:360,child:Column(mainAxisSize:MainAxisSize.min,children:[
+        TextField(controller:title,decoration:const InputDecoration(labelText:'Nome do grupo')),
+        const SizedBox(height:8),
+        const Align(alignment:Alignment.centerLeft,child:Text('Participantes')),
+        SizedBox(height:240,child:ListView(children:friends.map((f){final id=f['user_id'].toString();return CheckboxListTile(value:selected.contains(id),title:Text(f['nick'].toString()),onChanged:(v)=>setDialog((){if(v==true){selected.add(id);}else{selected.remove(id);}}));}).toList()))
+      ])),
+      actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Cancelar')),FilledButton(onPressed:()=>Navigator.pop(ctx,{'title':title.text.trim(),'ids':selected.toList()}),child:const Text('Criar grupo'))]
+    )));
+    if(result==null||result['title'].toString().isEmpty)return;
+    try{final id=await db.rpc('agt_call_create_group',params:{'p_title':result['title'],'p_member_ids':result['ids']});if(!mounted)return;Navigator.push(context,MaterialPageRoute(builder:(_)=>DirectChatPage(conversationId:id.toString(),title:result['title'].toString())));}
+    catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Não foi possível criar o grupo.')));}
+  }
   Future<void> _openDm(Map<String,dynamic> friend) async {
     try{
       final id=await db.rpc('agt_call_create_direct',params:{'p_other_user':friend['user_id']});
@@ -54,6 +72,8 @@ class _FriendsPageState extends State<FriendsPage> {
     const Text('ENCONTRAR MEMBROS',style:TextStyle(color:Color(0xFFBD75FF),fontWeight:FontWeight.bold)),
     const SizedBox(height:8),
     Row(children:[Expanded(child:TextField(controller:search,decoration:const InputDecoration(hintText:'Buscar pelo nick AGT'))),IconButton.filled(onPressed:_search,icon:const Icon(Icons.search))]),
+    const SizedBox(height:8),
+    Align(alignment:Alignment.centerRight,child:OutlinedButton.icon(onPressed:_createGroup,icon:const Icon(Icons.group_add),label:const Text('CRIAR GRUPO'))),
     if(results.isNotEmpty) ...results.map((m)=>ListTile(leading:const CircleAvatar(child:Icon(Icons.person)),title:Text(m['nick'].toString()),subtitle:const Text('Membro aprovado'),trailing:IconButton(onPressed:()=>_request(m['user_id'].toString()),icon:const Icon(Icons.person_add_alt_1,color:Color(0xFFBD75FF))))),
     const Divider(height:28),
     const Text('SOLICITAÇÕES RECEBIDAS',style:TextStyle(color:Color(0xFFBD75FF),fontWeight:FontWeight.bold)),
