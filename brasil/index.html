@@ -22,54 +22,65 @@ footer{border-top:1px solid #2b1d39;padding:23px 0 32px;color:#7e718b;font-size:
 [hidden]{display:none!important}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.hero-side{min-height:190px}.content-grid{grid-template-columns:1fr}.nav{display:none;position:absolute;top:76px;left:0;right:0;background:#100b18;padding:12px 18px 17px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:12px}.mobile-menu{display:block}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.shell{width:min(100% - 24px,1240px)}.topbar{height:66px}.nav{top:66px}.hero{padding:38px 0 18px}h1{font-size:43px}.lead{font-size:12px}.stats{gap:8px}.statbox{padding:12px}.statbox strong{font-size:21px}.section-head{align-items:flex-start;flex-direction:column}.agt-card{align-items:flex-start;flex-direction:column;padding:19px}.agt-card a{width:100%;text-align:center}.footerinner{flex-direction:column}}
+
+.intro{padding:35px 0 8px}.intro h1{font-size:clamp(35px,5vw,54px);margin:12px 0 8px;letter-spacing:-2px}.intro p{color:#a99bb8;font-size:13px;margin:0 0 18px}
+.clan-feature{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;padding:16px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at 50% 0,#7135a52b,transparent 65%),#130e1b}.podium-card{min-width:0;text-align:center;border:1px solid #49335f;border-radius:12px 12px 7px 7px;background:linear-gradient(180deg,#241733,#15101e);padding:14px 8px 0;overflow:hidden}.podium-card.first{padding-top:23px;border-color:#8c6a2c;background:linear-gradient(180deg,#3a2b19,#17101e);box-shadow:0 0 25px #e6bd5810}.podium-card .medal{font-size:27px;margin-bottom:8px}.podium-card small{font-size:9px;letter-spacing:1.2px;color:#bca9cd;font-weight:900}.podium-card strong{display:block;font-size:19px;margin:10px 0 4px}.podium-card span{font-size:9px;color:#92849e}.podium-base{margin:14px -8px 0;padding:8px;background:#8b35ff20;color:#c99bff;font-weight:950;font-size:17px}.first .podium-base{background:#b887302b;color:#f1d38c}.clan-list{border:1px solid var(--line);border-radius:16px;background:#130e1b;padding:15px}.clan-list-head{display:flex;justify-content:space-between;gap:8px;color:#d9c9e8;font-size:10px;padding:2px 2px 12px;border-bottom:1px solid #30213f}.clan-list-head span{font-size:8px;color:#8d7d9d}.clan-row{display:grid;grid-template-columns:28px 1fr auto auto;gap:9px;align-items:center;padding:13px 3px;border-bottom:1px solid #2a1e36;font-size:11px}.clan-row .place{color:#bd75ff}.clan-row span{color:#8e819b;font-size:9px}.clan-row em{font-style:normal;color:#c8b3dc;font-size:10px}.pending-copy{font-size:9px;color:#8f829c;line-height:1.6;margin:12px 2px 0}
+.live-servers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.live-server{border:1px solid #49305f;border-radius:15px;background:linear-gradient(155deg,#1c1428,#100c18);overflow:hidden;min-width:0}.live-server header{display:flex;align-items:center;justify-content:space-between;padding:15px;border-bottom:1px solid #342342}.live-server header small{font-size:8px;color:#a58bbd;letter-spacing:1.6px;font-weight:900}.live-server h3{font-size:25px;margin:4px 0 0}.live-state{font-size:9px;color:#e4c67c;background:#e6bd5814;border:1px solid #9a782d55;border-radius:20px;padding:6px 8px;white-space:nowrap}.live-state i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d6a849;margin-right:4px}.server-summary{display:flex;justify-content:space-between;padding:11px 14px 6px;font-size:8px;letter-spacing:1px;color:#887994}.live-player{display:grid;grid-template-columns:23px 1fr auto;gap:8px;align-items:center;padding:11px 14px;border-top:1px solid #281d33;font-size:10px}.live-player b{color:#bd75ff}.live-player span{color:#9b8da8;min-width:0}.live-player em{font-style:normal;color:#8d8098}.live-server footer{padding:10px 14px;background:#0c0812;color:#776984;font-size:8px}
+.daily-table{padding:0 16px 15px}.daily-head{display:grid;grid-template-columns:.65fr 1.5fr 1fr 1fr;gap:10px;padding:13px 3px;border-bottom:1px solid #38264a;color:#9f8dad;font-size:8px;letter-spacing:1px;font-weight:900}.daily-empty{text-align:center;padding:22px 10px}.daily-empty strong{font-size:12px}.daily-empty p{max-width:480px;margin:8px auto 0;color:#978ba4;font-size:10px;line-height:1.7}
+@media(max-width:850px){.clan-feature{grid-template-columns:1fr}.live-servers{grid-template-columns:1fr 1fr}.live-server:last-child{grid-column:1/-1}}
+@media(max-width:560px){.live-servers{grid-template-columns:1fr}.live-server:last-child{grid-column:auto}.podium{gap:6px;padding:9px}.podium-card{padding:11px 4px 0}.podium-card.first{padding-top:18px}.podium-card .medal{font-size:22px}.podium-card strong{font-size:15px}.clan-row{grid-template-columns:24px 1fr auto}.clan-row span{display:none}.daily-head{grid-template-columns:.55fr 1.3fr .8fr 1fr;font-size:7px;gap:5px}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="shell topinner">
 <a class="brand" href="./"><span class="brandmark">BR</span><span>SLITHER<span class="gradient">ARENA</span><small>RANKINGS • CLÃS • SERVIDORES</small></span></a>
-<nav class="nav" id="nav"><a class="active" href="#inicio">Visão geral</a><a href="#rankings">Rankings</a><a href="#servidores">Servidores</a><a href="#clans">Clãs</a><a class="agtlink" href="../index.html">Área exclusiva AGT ↗</a></nav>
+<nav class="nav" id="nav"><a class="active" href="#clans">Clãs</a><a href="#servidores">Servidores</a><a href="#rankings">Jogadores do dia</a><a class="agtlink" href="../index.html">Área exclusiva AGT ↗</a></nav>
 <button class="mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
 </div></header>
 <main class="shell" id="inicio">
-<section class="hero">
-<div><div class="eyebrow">Ecossistema brasileiro de Slither.io</div>
-<h1>O jogo acontece.<br><span class="gradient">O ranking registra.</span></h1>
-<p class="lead">Uma central independente para acompanhar servidores brasileiros, jogadores, clãs e desempenho. Dados organizados, histórico verificável e pontuação com regras transparentes.</p>
-<div class="hero-actions"><a class="btn" href="#rankings">Explorar rankings</a><a class="btn secondary" href="#servidores">Ver servidores</a></div></div>
-<aside class="hero-side"><div><div class="side-label">STATUS DA INTEGRAÇÃO</div><div class="side-state"><i class="dot"></i> Aguardando fonte de dados autorizada</div><p class="side-note">A estrutura está preparada para receber informações oficiais ou autorizadas dos servidores brasileiros. Nenhum resultado será inventado ou apresentado como ao vivo antes da validação.</p></div><div class="side-foot">MODO DE CONSTRUÇÃO • DADOS REAIS AINDA NÃO CONECTADOS</div></aside>
+<section class="intro" id="inicio">
+  <div class="eyebrow">Portal brasileiro de Slither.io</div>
+  <h1>SLITHER<span class="gradient">ARENA</span></h1>
+  <p>Clãs no topo. Jogadores em campo. A comunidade brasileira acompanhando cada disputa.</p>
 </section>
-<section class="stats" aria-label="Indicadores da plataforma">
-<div class="statbox"><div class="label">SERVIDORES CONECTADOS</div><strong>—</strong><small>Aguardando integração</small></div>
-<div class="statbox"><div class="label">JOGADORES AO VIVO</div><strong>—</strong><small>Sem leitura de partidas</small></div>
-<div class="statbox"><div class="label">CLÃS CADASTRADOS</div><strong>—</strong><small>Cadastro global em preparação</small></div>
-<div class="statbox"><div class="label">ÚLTIMA ATUALIZAÇÃO</div><strong>—</strong><small>Sem fonte conectada</small></div>
-</section>
-<section id="rankings">
-<div class="section-head"><div><h2>Central de rankings</h2><p>Classificações separadas por jogador, clã e período.</p></div></div>
-<div class="tabs" role="tablist" aria-label="Tipo de ranking">
-<button class="tab" role="tab" aria-selected="true" data-tab="players">Jogadores</button>
-<button class="tab" role="tab" aria-selected="false" data-tab="clans">Clãs</button>
-<button class="tab" role="tab" aria-selected="false" data-tab="daily">Diário</button>
-<button class="tab" role="tab" aria-selected="false" data-tab="monthly">Mensal</button>
-<button class="tab" role="tab" aria-selected="false" data-tab="season">Temporada</button>
-</div>
-<div class="content-grid">
-<div class="panel"><div class="panel-head"><strong id="rankTitle">Ranking de jogadores</strong><span>BRASIL • DADOS VERIFICADOS</span></div>
-<div class="empty" id="rankEmpty"><div class="empty-icon">✧</div><strong>Ranking aguardando dados reais</strong><p>Assim que uma fonte autorizada enviar os resultados das partidas, os jogadores serão classificados automaticamente. Por enquanto, esta área não exibe pontuações fictícias.</p></div></div>
-<aside class="panel"><div class="panel-head"><strong>Como a pontuação funciona</strong><span>REGRAS</span></div><div style="padding:17px;color:#a99bb8;font-size:11px;line-height:1.8">Cada resultado precisará ter identificação da partida, servidor, jogador, pontuação e horário. O sistema validará duplicidades antes de somar pontos ao jogador e ao clã correspondente.<br><br><b style="color:#e2d2f5">Transparência:</b> histórico de alterações, origem dos dados e regras de cálculo ficarão registrados.</div></aside>
-</div>
-</section>
-<section id="servidores">
-<div class="section-head"><div><h2>Servidores brasileiros</h2><p>Estado da conexão e atividade por servidor.</p></div></div>
-<div class="content-grid">
-<div class="panel"><div class="panel-head"><strong>Lista de servidores</strong><span>MONITORAMENTO</span></div><div style="padding:14px;display:grid;gap:10px"><div class="server"><div><strong>Sala 5196</strong><small>Incluída na pontuação dos clãs • Brasil</small></div><span class="pill wait">Fonte pendente</span></div><div class="server"><div><strong>Sala 5671</strong><small>Incluída na pontuação dos clãs • Brasil</small></div><span class="pill wait">Fonte pendente</span></div><div class="server"><div><strong>Sala 9119</strong><small>Incluída na pontuação dos clãs • Brasil</small></div><span class="pill wait">Fonte pendente</span></div><p style="margin:5px 2px 3px;color:#9b8eaa;font-size:10px;line-height:1.6">Estas são as três salas oficiais da competição de clãs definida para a SLITHERARENA. A exibição de jogadores, partidas e status ao vivo será ativada somente após a integração de uma fonte autorizada.</p></div></div>
-<aside class="panel"><div class="panel-head"><strong>Estado da coleta</strong><span>INTEGRAÇÃO</span></div><div style="padding:13px"><div class="server"><div><strong>Recebimento de partidas</strong><small>API autorizada não configurada</small></div><span class="pill wait">Pendente</span></div><div class="server" style="margin-top:9px"><div><strong>Validação anti-duplicidade</strong><small>Regra prevista no backend</small></div><span class="pill">Planejado</span></div><div class="server" style="margin-top:9px"><div><strong>Atualização dos rankings</strong><small>Banco e atualização em tempo real</small></div><span class="pill">Planejado</span></div></div></aside>
-</div>
-</section>
+
 <section id="clans">
-<div class="section-head"><div><h2>Clãs em destaque</h2><p>Classificação coletiva com base nos resultados válidos dos membros.</p></div></div>
-<div class="panel"><div class="empty"><div class="empty-icon">♜</div><strong>Ranking de clãs será ativado junto à coleta de partidas</strong><p>Os jogadores poderão associar seus perfis a clãs. A pontuação coletiva será calculada exclusivamente com partidas válidas das salas 5196, 5671 e 9119, sem depender de lançamentos manuais.</p></div></div>
+  <div class="section-head"><div><h2>🏆 Ranking dos clãs</h2><p>Os clãs mais bem colocados na competição brasileira.</p></div><a class="btn secondary" href="#todos-clas">Ver todos os clãs ↗</a></div>
+  <div class="clan-feature">
+    <div class="podium">
+      <div class="podium-card second"><div class="medal">🥈</div><small>2º LUGAR</small><strong>—</strong><span>Aguardando dados</span><div class="podium-base">02</div></div>
+      <div class="podium-card first"><div class="medal">🥇</div><small>1º LUGAR</small><strong>—</strong><span>Aguardando dados</span><div class="podium-base">01</div></div>
+      <div class="podium-card third"><div class="medal">🥉</div><small>3º LUGAR</small><strong>—</strong><span>Aguardando dados</span><div class="podium-base">03</div></div>
+    </div>
+    <div class="clan-list" id="todos-clas">
+      <div class="clan-list-head"><b>TOP 5 CLÃS</b><span>PONTOS DA COMPETIÇÃO</span></div>
+      <div class="clan-row"><b class="place">04</b><strong>—</strong><span>4º colocado</span><em>— pts</em></div>
+      <div class="clan-row"><b class="place">05</b><strong>—</strong><span>5º colocado</span><em>— pts</em></div>
+      <p class="pending-copy">Classificação será preenchida com resultados válidos das salas 5196, 5671 e 9119. Nenhum clã ou ponto fictício será exibido.</p>
+    </div>
+  </div>
 </section>
+
+<section id="servidores">
+  <div class="section-head"><div><h2>Servidores ao vivo</h2><p>Veja quem está jogando em cada uma das três salas da competição.</p></div><span class="pill wait">Conexão pendente</span></div>
+  <div class="live-servers">
+    <article class="live-server"><header><div><small>SALA BRASILEIRA</small><h3>5196</h3></div><span class="live-state"><i></i> Aguardando</span></header><div class="server-summary"><span>JOGADOR</span><span>PONTUAÇÃO</span></div><div class="live-player"><b>01</b><span>Ranking ao vivo indisponível</span><em>—</em></div><div class="live-player"><b>02</b><span>Conecte a fonte de dados</span><em>—</em></div><div class="live-player"><b>03</b><span>para visualizar jogadores</span><em>—</em></div><footer>Atualização automática após integração</footer></article>
+    <article class="live-server"><header><div><small>SALA BRASILEIRA</small><h3>5671</h3></div><span class="live-state"><i></i> Aguardando</span></header><div class="server-summary"><span>JOGADOR</span><span>PONTUAÇÃO</span></div><div class="live-player"><b>01</b><span>Ranking ao vivo indisponível</span><em>—</em></div><div class="live-player"><b>02</b><span>Conecte a fonte de dados</span><em>—</em></div><div class="live-player"><b>03</b><span>para visualizar jogadores</span><em>—</em></div><footer>Atualização automática após integração</footer></article>
+    <article class="live-server"><header><div><small>SALA BRASILEIRA</small><h3>9119</h3></div><span class="live-state"><i></i> Aguardando</span></header><div class="server-summary"><span>JOGADOR</span><span>PONTUAÇÃO</span></div><div class="live-player"><b>01</b><span>Ranking ao vivo indisponível</span><em>—</em></div><div class="live-player"><b>02</b><span>Conecte a fonte de dados</span><em>—</em></div><div class="live-player"><b>03</b><span>para visualizar jogadores</span><em>—</em></div><footer>Atualização automática após integração</footer></article>
+  </div>
+</section>
+
+<section id="rankings">
+  <div class="section-head"><div><h2>Ranking de jogadores</h2><p>Pontuação individual conquistada durante o dia.</p></div><span class="pill">RANKING DIÁRIO</span></div>
+  <div class="panel">
+    <div class="panel-head"><strong>Classificação individual de hoje</strong><span>PONTOS DO DIA • BRASIL</span></div>
+    <div class="daily-table">
+      <div class="daily-head"><span>POSIÇÃO</span><span>JOGADOR</span><span>CLÃ</span><span>PONTOS HOJE</span></div>
+      <div class="daily-empty"><div class="empty-icon">✧</div><strong>Ranking diário aguardando dados</strong><p>Os pontos de cada jogador serão somados a partir das partidas válidas registradas hoje. A classificação será atualizada automaticamente após a conexão da fonte autorizada.</p></div>
+    </div>
+  </div>
+</section>
+
 <div class="notice"><div style="font-size:18px">⚑</div><div><b>Integridade dos dados em primeiro lugar</b><p>Esta prévia não está conectada aos servidores e não representa dados ao vivo. A coleta só será ativada após confirmação de uma interface autorizada. Para a pontuação de clãs, somente as salas 5196, 5671 e 9119 serão consideradas. Chaves privadas permanecerão no backend, nunca no navegador.</p></div></div>
 <section class="agt-card"><div><div class="eyebrow gold">Núcleo exclusivo</div><h2>AGT Arena <span class="gold">• Área oficial do clã</span></h2><p>A plataforma geral terá espaço para toda a comunidade brasileira. O clã AGT continuará com sua área própria, membros, rankings internos, recrutamento, perfis, loja e recursos exclusivos.</p></div><a href="../index.html">Entrar na área AGT ↗</a></section>
 </main>
