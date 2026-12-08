@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090611">
+<meta name="description" content="Plataforma brasileira de rankings, servidores, jogadores e clãs de Slither.io.">
+<title>ARENA BR | Rankings brasileiros</title>
+<style>
+:root{color-scheme:dark;--bg:#090611;--panel:#14101e;--panel2:#1b1428;--line:#35234b;--purple:#8b35ff;--neon:#bd75ff;--lilac:#e1c4ff;--white:#f8f6fc;--muted:#a69bb5;--gold:#e6bd58;--silver:#c8d0dc;--green:#61e6a6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#35135c 0,transparent 42%),radial-gradient(ellipse at 100% 20%,#1d1230 0,transparent 32%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit}.shell{width:min(1240px,calc(100% - 36px));margin:auto}
+.topbar{height:76px;border-bottom:1px solid #38234f;background:#0b0712d9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}.topinner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:1.5px}.brandmark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#bd75ff,#5d20b6);box-shadow:0 0 24px #8b35ff55;color:#fff;font-size:17px}.brand small{display:block;color:#b7a6c9;font-size:9px;letter-spacing:2.5px;margin-top:2px}.nav{display:flex;align-items:center;gap:7px}.nav a{font-size:12px;color:#c9bfd4;padding:10px 13px;border-radius:9px}.nav a:hover,.nav a.active{color:#fff;background:#8b35ff20;border:1px solid #8b35ff55}.nav .agtlink{border:1px solid #7b5b24;color:#f0d58a;background:#d5a93a12}.mobile-menu{display:none;background:#1a1225;color:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.hero{padding:55px 0 26px;display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:stretch}.eyebrow{color:var(--neon);font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";height:1px;width:25px;background:var(--neon);box-shadow:0 0 10px var(--neon)}h1{font-size:clamp(38px,6vw,70px);line-height:.98;letter-spacing:-2.5px;margin:17px 0 14px;font-weight:1000}.gradient{background:linear-gradient(100deg,#fff 5%,#dfc4ff 48%,#a45bff 78%,#f4d98c);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{max-width:650px;color:#b9aec6;font-size:14px;line-height:1.8}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.btn{border:1px solid #8b35ff88;background:linear-gradient(110deg,#6922c1,#9b42ec);padding:12px 17px;border-radius:10px;color:#fff;font-size:12px;font-weight:850;box-shadow:0 0 22px #8b35ff25;cursor:pointer}.btn.secondary{background:#171020;border-color:#49365f;color:#ded4e9;box-shadow:none}.hero-side{border:1px solid #52316e;border-radius:18px;background:linear-gradient(145deg,#211333eF,#100b18f2);padding:21px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:240px}.hero-side:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-70px;top:-75px;border:1px solid #bd75ff33;box-shadow:0 0 0 20px #bd75ff08,0 0 0 42px #bd75ff05}.side-label{font-size:10px;color:#c4b3d4;letter-spacing:2px;font-weight:800}.side-state{display:flex;align-items:center;gap:9px;color:#e7dff0;font-size:13px;font-weight:800;margin-top:18px}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px #e6bd58}.side-note{font-size:11px;color:#a99bb7;line-height:1.65;margin-top:12px;max-width:280px}.side-foot{font-size:10px;color:#806e91;border-top:1px solid #382449;padding-top:14px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 30px}.statbox{padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#1a1425,#100c18)}.statbox .label{font-size:9px;color:#9f91ad;letter-spacing:1.5px;font-weight:900}.statbox strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-1px}.statbox small{display:block;color:#847891;font-size:10px;margin-top:4px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 0 14px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.4px}.section-head p{color:#978aa5;font-size:11px;margin:6px 0 0}.tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #332242;padding-bottom:10px}.tab{border:1px solid transparent;background:transparent;color:#a99bb8;padding:10px 15px;border-radius:9px;font-size:11px;font-weight:850;cursor:pointer}.tab[aria-selected=true]{background:#8b35ff20;border-color:#8b35ff77;color:#fff;box-shadow:inset 0 0 18px #8b35ff0d}
+.content-grid{display:grid;grid-template-columns:1fr 310px;gap:16px;margin-top:15px}.panel{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#171121,#100c18);overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid #30213f;display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head strong{font-size:12px}.panel-head span{font-size:9px;color:#a99bb8}.empty{padding:35px 22px;text-align:center}.empty-icon{width:48px;height:48px;margin:0 auto 13px;border-radius:15px;display:grid;place-items:center;background:#8b35ff1b;border:1px solid #8b35ff55;color:#d9b5ff;font-size:22px}.empty strong{display:block;font-size:13px}.empty p{max-width:410px;margin:8px auto 0;color:#978ba4;font-size:11px;line-height:1.7}
+.server-list{display:grid;gap:9px}.server{padding:13px;border:1px solid #30213f;background:#120d1b;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:10px}.server strong{display:block;font-size:11px}.server small{display:block;color:#8f829d;font-size:9px;margin-top:4px}.pill{font-size:9px;font-weight:900;border-radius:20px;padding:6px 9px;color:#e7d9fa;background:#8b35ff1b;border:1px solid #8b35ff55;white-space:nowrap}.pill.wait{color:#f0d58a;background:#e6bd5814;border-color:#9a782d77}
+.notice{margin:22px 0 35px;padding:15px 17px;border:1px solid #735b2d;border-radius:12px;background:linear-gradient(110deg,#30231366,#171020);display:flex;gap:12px;align-items:flex-start}.notice b{display:block;color:#f0d58a;font-size:11px;margin-bottom:4px}.notice p{margin:0;color:#b8a990;font-size:10px;line-height:1.65}
+.agt-card{margin:34px 0 45px;padding:24px;border:1px solid #6d5427;border-radius:18px;background:radial-gradient(ellipse at 100% 0,#6d4a191f,transparent 45%),linear-gradient(120deg,#21192a,#15101c);display:flex;align-items:center;justify-content:space-between;gap:18px}.agt-card h2{margin:8px 0;font-size:22px}.agt-card p{color:#b2a6bc;font-size:11px;line-height:1.7;max-width:650px}.gold{color:#e6c36c}.agt-card a{white-space:nowrap;border:1px solid #9c7a37;background:#3b2a12;color:#f2d88e;border-radius:9px;padding:11px 15px;font-size:11px;font-weight:900}
+footer{border-top:1px solid #2b1d39;padding:23px 0 32px;color:#7e718b;font-size:10px}.footerinner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-side{min-height:190px}.content-grid{grid-template-columns:1fr}.nav{display:none;position:absolute;top:76px;left:0;right:0;background:#100b18;padding:12px 18px 17px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:12px}.mobile-menu{display:block}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shell{width:min(100% - 24px,1240px)}.topbar{height:66px}.nav{top:66px}.hero{padding:38px 0 18px}h1{font-size:43px}.lead{font-size:12px}.stats{gap:8px}.statbox{padding:12px}.statbox strong{font-size:21px}.section-head{align-items:flex-start;flex-direction:column}.agt-card{align-items:flex-start;flex-direction:column;padding:19px}.agt-card a{width:100%;text-align:center}.footerinner{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell topinner">
+<a class="brand" href="./"><span class="brandmark">BR</span><span>ARENA <span class="gradient">BR</span><small>RANKINGS • CLÃS • SERVIDORES</small></span></a>
+<nav class="nav" id="nav"><a class="active" href="#inicio">Visão geral</a><a href="#rankings">Rankings</a><a href="#servidores">Servidores</a><a href="#clans">Clãs</a><a class="agtlink" href="../index.html">Área exclusiva AGT ↗</a></nav>
+<button class="mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+</div></header>
+<main class="shell" id="inicio">
+<section class="hero">
+<div><div class="eyebrow">Ecossistema brasileiro de Slither.io</div>
+<h1>O jogo acontece.<br><span class="gradient">O ranking registra.</span></h1>
+<p class="lead">Uma central independente para acompanhar servidores brasileiros, jogadores, clãs e desempenho. Dados organizados, histórico verificável e pontuação com regras transparentes.</p>
+<div class="hero-actions"><a class="btn" href="#rankings">Explorar rankings</a><a class="btn secondary" href="#servidores">Ver servidores</a></div></div>
+<aside class="hero-side"><div><div class="side-label">STATUS DA INTEGRAÇÃO</div><div class="side-state"><i class="dot"></i> Aguardando fonte de dados autorizada</div><p class="side-note">A estrutura está preparada para receber informações oficiais ou autorizadas dos servidores brasileiros. Nenhum resultado será inventado ou apresentado como ao vivo antes da validação.</p></div><div class="side-foot">MODO DE CONSTRUÇÃO • DADOS REAIS AINDA NÃO CONECTADOS</div></aside>
+</section>
+<section class="stats" aria-label="Indicadores da plataforma">
+<div class="statbox"><div class="label">SERVIDORES CONECTADOS</div><strong>—</strong><small>Aguardando integração</small></div>
+<div class="statbox"><div class="label">JOGADORES AO VIVO</div><strong>—</strong><small>Sem leitura de partidas</small></div>
+<div class="statbox"><div class="label">CLÃS CADASTRADOS</div><strong>—</strong><small>Cadastro global em preparação</small></div>
+<div class="statbox"><div class="label">ÚLTIMA ATUALIZAÇÃO</div><strong>—</strong><small>Sem fonte conectada</small></div>
+</section>
+<section id="rankings">
+<div class="section-head"><div><h2>Central de rankings</h2><p>Classificações separadas por jogador, clã e período.</p></div></div>
+<div class="tabs" role="tablist" aria-label="Tipo de ranking">
+<button class="tab" role="tab" aria-selected="true" data-tab="players">Jogadores</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="clans">Clãs</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="daily">Diário</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="monthly">Mensal</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="season">Temporada</button>
+</div>
+<div class="content-grid">
+<div class="panel"><div class="panel-head"><strong id="rankTitle">Ranking de jogadores</strong><span>BRASIL • DADOS VERIFICADOS</span></div>
+<div class="empty" id="rankEmpty"><div class="empty-icon">✧</div><strong>Ranking aguardando dados reais</strong><p>Assim que uma fonte autorizada enviar os resultados das partidas, os jogadores serão classificados automaticamente. Por enquanto, esta área não exibe pontuações fictícias.</p></div></div>
+<aside class="panel"><div class="panel-head"><strong>Como a pontuação funciona</strong><span>REGRAS</span></div><div style="padding:17px;color:#a99bb8;font-size:11px;line-height:1.8">Cada resultado precisará ter identificação da partida, servidor, jogador, pontuação e horário. O sistema validará duplicidades antes de somar pontos ao jogador e ao clã correspondente.<br><br><b style="color:#e2d2f5">Transparência:</b> histórico de alterações, origem dos dados e regras de cálculo ficarão registrados.</div></aside>
+</div>
+</section>
+<section id="servidores">
+<div class="section-head"><div><h2>Servidores brasileiros</h2><p>Estado da conexão e atividade por servidor.</p></div></div>
+<div class="content-grid">
+<div class="panel"><div class="panel-head"><strong>Lista de servidores</strong><span>MONITORAMENTO</span></div><div class="empty"><div class="empty-icon">◎</div><strong>Nenhum servidor conectado ainda</strong><p>Os servidores serão listados quando identificarmos endpoints e permissões de acesso confiáveis. Não exibiremos status online sem uma verificação real.</p></div></div>
+<aside class="panel"><div class="panel-head"><strong>Estado da coleta</strong><span>INTEGRAÇÃO</span></div><div style="padding:13px"><div class="server"><div><strong>Recebimento de partidas</strong><small>API autorizada não configurada</small></div><span class="pill wait">Pendente</span></div><div class="server" style="margin-top:9px"><div><strong>Validação anti-duplicidade</strong><small>Regra prevista no backend</small></div><span class="pill">Planejado</span></div><div class="server" style="margin-top:9px"><div><strong>Atualização dos rankings</strong><small>Banco e atualização em tempo real</small></div><span class="pill">Planejado</span></div></div></aside>
+</div>
+</section>
+<section id="clans">
+<div class="section-head"><div><h2>Clãs em destaque</h2><p>Classificação coletiva com base nos resultados válidos dos membros.</p></div></div>
+<div class="panel"><div class="empty"><div class="empty-icon">♜</div><strong>Ranking de clãs será ativado junto à coleta de partidas</strong><p>Os jogadores poderão associar seus perfis a clãs. A pontuação coletiva será calculada a partir das partidas validadas, sem depender de lançamentos manuais.</p></div></div>
+</section>
+<div class="notice"><div style="font-size:18px">⚑</div><div><b>Integridade dos dados em primeiro lugar</b><p>Esta prévia não está conectada aos servidores e não representa dados ao vivo. A coleta só será ativada após confirmação de uma interface autorizada. Chaves privadas permanecerão no backend, nunca no navegador.</p></div></div>
+<section class="agt-card"><div><div class="eyebrow gold">Núcleo exclusivo</div><h2>AGT Arena <span class="gold">• Área oficial do clã</span></h2><p>A plataforma geral terá espaço para toda a comunidade brasileira. O clã AGT continuará com sua área própria, membros, rankings internos, recrutamento, perfis, loja e recursos exclusivos.</p></div><a href="../index.html">Entrar na área AGT ↗</a></section>
+</main>
+<footer><div class="shell footerinner"><span>ARENA BR • Projeto em desenvolvimento</span><span>Uma plataforma independente para a comunidade brasileira.</span></div></footer>
+<script>
+const nav=document.getElementById('nav'),menu=document.getElementById('mobileMenu');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+const titles={players:'Ranking de jogadores',clans:'Ranking de clãs',daily:'Ranking diário',monthly:'Ranking mensal',season:'Ranking da temporada'};
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));document.getElementById('rankTitle').textContent=titles[btn.dataset.tab];}));
+</script>
+</body></html>
