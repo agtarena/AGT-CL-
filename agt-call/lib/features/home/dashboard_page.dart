@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -11,9 +10,8 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   final _supabase = Supabase.instance.client;
   final _composer = TextEditingController();
-  final _scroll = ScrollController();
-  static const _channelId = 'f44214a8-907c-49d4-8387-7b59e44a6ab2';
   List<Map<String, dynamic>> _messages = [];
+  String? _channelId;
   bool _loading = true;
   bool _sending = false;
   String? _error;
@@ -22,28 +20,40 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   void initState() {
     super.initState();
-    _loadMessages();
-    _realtime = _supabase.channel('agt-call-geral-$_channelId')
-      .onPostgresChanges(
-        event: PostgresChangeEvent.insert,
-        schema: 'public',
-        table: 'agt_call_messages',
-        filter: PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: 'channel_id', value: _channelId),
-        callback: (payload) {
-          final row = Map<String, dynamic>.from(payload.newRecord);
-          if (mounted && !_messages.any((m) => m['id'] == row['id'])) {
-            setState(() => _messages.add(row));
-            _loadSenderNick(row['sender_id']?.toString());
-          }
-        },
-      ).subscribe();
+    _initializeChat();
+  }
+
+  Future<void> _initializeChat() async {
+    try {
+      final channel = await _supabase.from('agt_call_channels').select('id').eq('slug', 'geral-agt').single();
+      _channelId = channel['id'].toString();
+      await _loadMessages();
+      if (!mounted) return;
+      _realtime = _supabase.channel('agt-call-geral-$_channelId')
+        .onPostgresChanges(
+          event: PostgresChangeEvent.insert,
+          schema: 'public',
+          table: 'agt_call_messages',
+          filter: PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: 'channel_id', value: _channelId!),
+          callback: (payload) {
+            final row = Map<String, dynamic>.from(payload.newRecord);
+            if (mounted && !_messages.any((m) => m['id'] == row['id'])) {
+              setState(() => _messages.add(row));
+              _loadSenderNick(row['sender_id']?.toString());
+            }
+          },
+        ).subscribe();
+    } catch (_) {
+      if (mounted) setState(() { _loading = false; _error = 'Não foi possível conectar ao canal GERAL AGT.'; });
+    }
   }
 
   Future<void> _loadMessages() async {
     try {
-      final rows = await _supabase.from('agt_call_messages').select('id,channel_id,sender_id,body,created_at').eq('channel_id', _channelId).order('created_at').limit(100);
+      final rows = await _supabase.from('agt_call_messages').select('id,channel_id,sender_id,body,created_at').eq('channel_id', _channelId!).order('created_at').limit(100);
       if (!mounted) return;
-      setState(() { _messages = List<Map<String, dynamic>>.from(rows); _loading = false; });
+      setState(() { _messages = List<Map<String, dynamic>>.from(rows); _loading = false; _error = null; });
+      for (final m in _messages) { _loadSenderNick(m['sender_id']?.toString()); }
     } catch (_) {
       if (mounted) setState(() { _loading = false; _error = 'Não foi possível carregar as mensagens.'; });
     }
@@ -61,7 +71,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Future<void> _send() async {
     final body = _composer.text.trim();
-    if (body.isEmpty || _sending) return;
+    if (body.isEmpty || _sending || _channelId == null) return;
     setState(() => _sending = true);
     try {
       await _supabase.from('agt_call_messages').insert({
@@ -79,7 +89,6 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   void dispose() {
     _composer.dispose();
-    _scroll.dispose();
     if (_realtime != null) _supabase.removeChannel(_realtime!);
     super.dispose();
   }
@@ -94,7 +103,7 @@ class _DashboardPageState extends State<DashboardPage> {
           Text('GERAL AGT', style: TextStyle(fontSize: 11, color: Color(0xFFBD75FF))),
         ]),
         actions: [
-          IconButton(tooltip: 'Atualizar', onPressed: _loadMessages, icon: const Icon(Icons.refresh)),
+          IconButton(tooltip: 'Atualizar', onPressed: _channelId == null ? null : _loadMessages, icon: const Icon(Icons.refresh)),
           IconButton(tooltip: 'Sair', onPressed: () => _supabase.auth.signOut(), icon: const Icon(Icons.logout)),
         ],
       ),
@@ -109,7 +118,7 @@ class _DashboardPageState extends State<DashboardPage> {
             Expanded(child: Text('Canal oficial do clã • mensagens em tempo real', style: TextStyle(fontSize: 12, color: Color(0xFFDEC9F5)))),
             Icon(Icons.headset_mic_outlined, color: Color(0xFFBD75FF)),
             SizedBox(width: 5),
-            Text('Voz em breve', style: TextStyle(fontSize: 11, color: Color(0xFFBD75FF))),
+            Text('Voz em preparação', style: TextStyle(fontSize: 11, color: Color(0xFFBD75FF))),
           ]),
         ),
         Expanded(child: _loading
@@ -119,7 +128,6 @@ class _DashboardPageState extends State<DashboardPage> {
             : _messages.isEmpty
               ? const Center(child: Text('O GERAL AGT está pronto. Envie a primeira mensagem!'))
               : ListView.builder(
-                  controller: _scroll,
                   padding: const EdgeInsets.all(14),
                   itemCount: _messages.length,
                   itemBuilder: (context, index) {
@@ -168,7 +176,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
               )),
               const SizedBox(width: 8),
-              IconButton.filled(onPressed: _sending ? null : _send, icon: const Icon(Icons.send_rounded), style: IconButton.styleFrom(backgroundColor: const Color(0xFF8B35FF))),
+              IconButton.filled(onPressed: _sending || _channelId == null ? null : _send, icon: const Icon(Icons.send_rounded), style: IconButton.styleFrom(backgroundColor: const Color(0xFF8B35FF))),
             ]),
           ),
         ),
