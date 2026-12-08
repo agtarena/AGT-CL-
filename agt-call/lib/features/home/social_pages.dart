@@ -148,7 +148,7 @@ class _AdminMembersPageState extends State<AdminMembersPage>{
    final a=await db.from('agt_call_admins').select('user_id').eq('user_id',db.auth.currentUser!.id).maybeSingle();
    if(a==null){if(mounted)setState(()=>loading=false);return;}
    final r=await db.from('agt_call_members').select('user_id,nick,status,requested_at').order('requested_at',ascending:false).limit(300);
-   if(mounted)setState(()=>{allowed=true,members=List<Map<String,dynamic>>.from(r),loading=false});
+   if(mounted)setState(() { allowed=true; members=List<Map<String,dynamic>>.from(r); loading=false; });
   }catch(_){if(mounted)setState(()=>loading=false);}
  }
  Future<void> _set(String id,String status)async{
