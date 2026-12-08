@@ -30,10 +30,16 @@ jobs:
           from pathlib import Path
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           content = manifest.read_text()
-          permission = '    <uses-permission android:name="android.permission.INTERNET" />\\n'
-          if "android.permission.INTERNET" not in content:
-              content = content.replace("<application", permission + "    <application", 1)
-              manifest.write_text(content)
+          permissions = [
+              '    <uses-permission android:name="android.permission.INTERNET" />',
+              '    <uses-permission android:name="android.permission.RECORD_AUDIO" />',
+              '    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />',
+              '    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />',
+          ]
+          for permission in permissions:
+              if permission.split('"')[1] not in content:
+                  content = content.replace("<application", permission + "\\n    <application", 1)
+          manifest.write_text(content)
           PY
       - run: flutter pub get
       - name: Analyze Dart source (informational lints do not block APK)
@@ -87,6 +93,17 @@ jobs:
           cache: true
       - name: Generate Apple runners
         run: flutter create --platforms=ios,macos .
+      - name: Add iOS microphone permission text
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("ios/Runner/Info.plist")
+          s = p.read_text()
+          key = '<key>NSMicrophoneUsageDescription</key>'
+          if key not in s:
+              s = s.replace('</dict>', key + '\\n    <string>O AGT CALL precisa do microfone para chamadas de voz.</string>\\n</dict>', 1)
+              p.write_text(s)
+          PY
       - run: flutter pub get
       - run: flutter analyze lib --no-fatal-infos
       - name: Build iOS unsigned preview
