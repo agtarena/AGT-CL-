@@ -24,6 +24,17 @@ jobs:
           cache: true
       - name: Generate Android and shared platform runners
         run: flutter create --platforms=android,ios,windows,macos,web .
+      - name: Ensure Android release can access the internet
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text()
+          permission = '    <uses-permission android:name="android.permission.INTERNET" />\\n'
+          if "android.permission.INTERNET" not in content:
+              content = content.replace("<application", permission + "    <application", 1)
+              manifest.write_text(content)
+          PY
       - run: flutter pub get
       - name: Analyze Dart source (informational lints do not block APK)
         run: flutter analyze lib --no-fatal-infos
@@ -79,9 +90,15 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze lib --no-fatal-infos
       - name: Build iOS unsigned preview
-        run: flutter build ios --release --no-codesign
+        run: >-
+          flutter build ios --release --no-codesign
+          --dart-define=SUPABASE_URL=https://lbknsgfpfxkvypkxbcmy.supabase.co
+          --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_HMTbt0R6ffjBExr_kdCYDA_xmnU6xXA
       - name: Build macOS
-        run: flutter build macos --release
+        run: >-
+          flutter build macos --release
+          --dart-define=SUPABASE_URL=https://lbknsgfpfxkvypkxbcmy.supabase.co
+          --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_HMTbt0R6ffjBExr_kdCYDA_xmnU6xXA
       - uses: actions/upload-artifact@v4
         with:
           name: agt-call-apple-builds
@@ -104,7 +121,11 @@ jobs:
         run: flutter create --platforms=web .
       - run: flutter pub get
       - run: flutter analyze lib --no-fatal-infos
-      - run: flutter build web --release
+      - name: Build web preview with AGT Supabase connection
+        run: >-
+          flutter build web --release
+          --dart-define=SUPABASE_URL=https://lbknsgfpfxkvypkxbcmy.supabase.co
+          --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_HMTbt0R6ffjBExr_kdCYDA_xmnU6xXA
       - uses: actions/upload-artifact@v4
         with:
           name: agt-call-web
