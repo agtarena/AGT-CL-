@@ -38,7 +38,7 @@ jobs:
           ]
           for permission in permissions:
               if permission.split('"')[1] not in content:
-                  content = content.replace("<application", permission + "\\n    <application", 1)
+                  content = content.replace("<application", permission + "\n    <application", 1)
           manifest.write_text(content)
           PY
       - run: flutter pub get
@@ -101,7 +101,7 @@ jobs:
           s = p.read_text()
           key = '<key>NSMicrophoneUsageDescription</key>'
           if key not in s:
-              s = s.replace('</dict>', key + '\\n    <string>O AGT CALL precisa do microfone para chamadas de voz.</string>\\n</dict>', 1)
+              s = s.replace('</dict>', key + '\n    <string>O AGT CALL precisa do microfone para chamadas de voz.</string>\n</dict>', 1)
               p.write_text(s)
           PY
       - run: flutter pub get
