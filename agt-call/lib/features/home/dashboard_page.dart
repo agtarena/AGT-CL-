@@ -1,159 +1,178 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
-
   @override
   State<DashboardPage> createState() => _DashboardPageState();
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  int _tab = 0;
+  final _supabase = Supabase.instance.client;
+  final _composer = TextEditingController();
+  final _scroll = ScrollController();
+  static const _channelId = 'f44214a8-907c-49d4-8387-7b59e44a6ab2';
+  List<Map<String, dynamic>> _messages = [];
+  bool _loading = true;
+  bool _sending = false;
+  String? _error;
+  RealtimeChannel? _realtime;
 
-  static const _purple = Color(0xFF8B35FF);
-  static const _neon = Color(0xFFBD75FF);
-  static const _muted = Color(0xFFB9A9C9);
+  @override
+  void initState() {
+    super.initState();
+    _loadMessages();
+    _realtime = _supabase.channel('agt-call-geral-$_channelId')
+      .onPostgresChanges(
+        event: PostgresChangeEvent.insert,
+        schema: 'public',
+        table: 'agt_call_messages',
+        filter: PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: 'channel_id', value: _channelId),
+        callback: (payload) {
+          final row = Map<String, dynamic>.from(payload.newRecord);
+          if (mounted && !_messages.any((m) => m['id'] == row['id'])) {
+            setState(() => _messages.add(row));
+            _loadSenderNick(row['sender_id']?.toString());
+          }
+        },
+      ).subscribe();
+  }
+
+  Future<void> _loadMessages() async {
+    try {
+      final rows = await _supabase.from('agt_call_messages').select('id,channel_id,sender_id,body,created_at').eq('channel_id', _channelId).order('created_at').limit(100);
+      if (!mounted) return;
+      setState(() { _messages = List<Map<String, dynamic>>.from(rows); _loading = false; });
+    } catch (_) {
+      if (mounted) setState(() { _loading = false; _error = 'Não foi possível carregar as mensagens.'; });
+    }
+  }
+
+  Future<void> _loadSenderNick(String? id) async {
+    if (id == null) return;
+    try {
+      final row = await _supabase.from('profiles').select('id,nick').eq('id', id).maybeSingle();
+      if (row != null && mounted) setState(() {
+        for (final m in _messages) { if (m['sender_id'] == id) m['sender_nick'] = row['nick']; }
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _send() async {
+    final body = _composer.text.trim();
+    if (body.isEmpty || _sending) return;
+    setState(() => _sending = true);
+    try {
+      await _supabase.from('agt_call_messages').insert({
+        'channel_id': _channelId,
+        'sender_id': _supabase.auth.currentUser!.id,
+        'body': body,
+      });
+      _composer.clear();
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Falha ao enviar. Confira sua conexão.')));
+    }
+    if (mounted) setState(() => _sending = false);
+  }
+
+  @override
+  void dispose() {
+    _composer.dispose();
+    _scroll.dispose();
+    if (_realtime != null) _supabase.removeChannel(_realtime!);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
-      _section(
-        icon: Icons.groups_rounded,
-        title: 'GERAL AGT',
-        subtitle: 'O ponto de encontro do clã.',
-        description: 'A sala geral reunirá os membros AGT para mensagens e chamadas de voz. A conexão de mensagens e áudio será ativada nas próximas etapas.',
-        action: 'Sala de voz em preparação',
-      ),
-      _section(
-        icon: Icons.chat_bubble_outline_rounded,
-        title: 'Conversas',
-        subtitle: 'Mensagens privadas e em grupo.',
-        description: 'Aqui ficarão suas conversas, mensagens de texto, áudios e compartilhamento de arquivos.',
-        action: 'Mensagens em preparação',
-      ),
-      _section(
-        icon: Icons.people_alt_outlined,
-        title: 'Amigos AGT',
-        subtitle: 'Encontre os membros do clã.',
-        description: 'A pesquisa por nick, solicitações de amizade e lista de membros serão conectadas ao banco existente após a auditoria das permissões.',
-        action: 'Pesquisa de membros em preparação',
-      ),
-      _section(
-        icon: Icons.person_outline_rounded,
-        title: 'Meu perfil',
-        subtitle: 'Sua identidade dentro do AGT CALL.',
-        description: 'Seu perfil usará a identidade AGT vinculada à conta autenticada. Preferências de áudio e notificações serão adicionadas aqui.',
-        action: 'Perfil em preparação',
-      ),
-    ];
-
+    final uid = _supabase.auth.currentUser?.id;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AGT CALL', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.5)),
+        title: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('AGT CALL', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+          Text('GERAL AGT', style: TextStyle(fontSize: 11, color: Color(0xFFBD75FF))),
+        ]),
         actions: [
-          IconButton(
-            tooltip: 'Sair',
-            onPressed: () => Navigator.of(context).maybePop(),
-            icon: const Icon(Icons.logout),
-          ),
+          IconButton(tooltip: 'Atualizar', onPressed: _loadMessages, icon: const Icon(Icons.refresh)),
+          IconButton(tooltip: 'Sair', onPressed: () => _supabase.auth.signOut(), icon: const Icon(Icons.logout)),
         ],
       ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(18),
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF32164E), Color(0xFF171020)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      border: Border.all(color: _purple.withValues(alpha: .55)),
-                    ),
-                    child: const Row(
-                      children: [
-                        Icon(Icons.headset_mic_rounded, size: 38, color: _neon),
-                        SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('COMUNIDADE AGT', style: TextStyle(color: _neon, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.6)),
-                              SizedBox(height: 5),
-                              Text('Sua equipe. Sua comunicação.', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
-                            ],
-                          ),
+      body: Column(children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          color: const Color(0xFF20142F),
+          child: const Row(children: [
+            Icon(Icons.circle, size: 9, color: Colors.greenAccent),
+            SizedBox(width: 9),
+            Expanded(child: Text('Canal oficial do clã • mensagens em tempo real', style: TextStyle(fontSize: 12, color: Color(0xFFDEC9F5)))),
+            Icon(Icons.headset_mic_outlined, color: Color(0xFFBD75FF)),
+            SizedBox(width: 5),
+            Text('Voz em breve', style: TextStyle(fontSize: 11, color: Color(0xFFBD75FF))),
+          ]),
+        ),
+        Expanded(child: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _error != null
+            ? Center(child: Text(_error!))
+            : _messages.isEmpty
+              ? const Center(child: Text('O GERAL AGT está pronto. Envie a primeira mensagem!'))
+              : ListView.builder(
+                  controller: _scroll,
+                  padding: const EdgeInsets.all(14),
+                  itemCount: _messages.length,
+                  itemBuilder: (context, index) {
+                    final m = _messages[index];
+                    final mine = m['sender_id'] == uid;
+                    final nick = m['sender_nick']?.toString() ?? (mine ? 'Você' : 'Membro AGT');
+                    final time = DateTime.tryParse(m['created_at']?.toString() ?? '')?.toLocal();
+                    return Align(
+                      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+                      child: Container(
+                        constraints: const BoxConstraints(maxWidth: 560),
+                        margin: const EdgeInsets.symmetric(vertical: 5),
+                        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: mine ? const Color(0xFF46206C) : const Color(0xFF191322),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: const Color(0xFF7540A1)),
                         ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  Expanded(child: pages[_tab]),
-                  const SizedBox(height: 12),
-                  NavigationBar(
-                    selectedIndex: _tab,
-                    onDestinationSelected: (value) => setState(() => _tab = value),
-                    destinations: const [
-                      NavigationDestination(icon: Icon(Icons.groups_outlined), selectedIcon: Icon(Icons.groups), label: 'Geral'),
-                      NavigationDestination(icon: Icon(Icons.chat_bubble_outline), selectedIcon: Icon(Icons.chat), label: 'Chats'),
-                      NavigationDestination(icon: Icon(Icons.people_outline), selectedIcon: Icon(Icons.people), label: 'Amigos'),
-                      NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Perfil'),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(nick, style: const TextStyle(color: Color(0xFFBD75FF), fontSize: 11, fontWeight: FontWeight.bold)),
+                          const SizedBox(height: 4),
+                          Text(m['body']?.toString() ?? ''),
+                          if (time != null) Align(alignment: Alignment.bottomRight, child: Text('${time.hour.toString().padLeft(2,'0')}:${time.minute.toString().padLeft(2,'0')}', style: const TextStyle(color: Color(0xFFAA9AB9), fontSize: 10))),
+                        ]),
+                      ),
+                    );
+                  },
+                )),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+            child: Row(children: [
+              Expanded(child: TextField(
+                controller: _composer,
+                minLines: 1,
+                maxLines: 4,
+                textInputAction: TextInputAction.send,
+                onSubmitted: (_) => _send(),
+                decoration: InputDecoration(
+                  hintText: 'Mensagem para o clã...',
+                  filled: true,
+                  fillColor: const Color(0xFF191322),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                ),
+              )),
+              const SizedBox(width: 8),
+              IconButton.filled(onPressed: _sending ? null : _send, icon: const Icon(Icons.send_rounded), style: IconButton.styleFrom(backgroundColor: const Color(0xFF8B35FF))),
+            ]),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _section({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required String description,
-    required String action,
-  }) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: const Color(0xFF151020),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFF563078)),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: _neon, size: 58),
-          const SizedBox(height: 18),
-          Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
-          const SizedBox(height: 7),
-          Text(subtitle, textAlign: TextAlign.center, style: const TextStyle(color: _neon, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 18),
-          Text(description, textAlign: TextAlign.center, style: const TextStyle(color: _muted, height: 1.5)),
-          const SizedBox(height: 22),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            decoration: BoxDecoration(
-              color: _purple.withValues(alpha: .13),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: _purple.withValues(alpha: .45)),
-            ),
-            child: Text(action, style: const TextStyle(color: _neon, fontWeight: FontWeight.bold, fontSize: 12)),
-          ),
-        ],
-      ),
+      ]),
     );
   }
 }
