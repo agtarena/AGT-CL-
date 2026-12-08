@@ -53,7 +53,11 @@ jobs:
         run: flutter create --platforms=windows .
       - run: flutter pub get
       - run: flutter analyze lib --no-fatal-infos
-      - run: flutter build windows --release
+      - name: Build Windows app preview with AGT Supabase connection
+        run: >-
+          flutter build windows --release
+          --dart-define=SUPABASE_URL=https://lbknsgfpfxkvypkxbcmy.supabase.co
+          --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_HMTbt0R6ffjBExr_kdCYDA_xmnU6xXA
       - uses: actions/upload-artifact@v4
         with:
           name: agt-call-windows
