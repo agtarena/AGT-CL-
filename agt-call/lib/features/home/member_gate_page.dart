@@ -82,7 +82,7 @@ class _MemberGatePageState extends State<MemberGatePage> {
   Widget build(BuildContext context) {
     final status = _membership?['status']?.toString();
     if (!_loading && status == 'approved') {
-      return const DashboardPage();
+      return DashboardPage(isAdmin: _admin);
     }
     return Scaffold(
       appBar: AppBar(
