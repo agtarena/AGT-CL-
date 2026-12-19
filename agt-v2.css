@@ -513,3 +513,6 @@ body.agt-social-v2 #chat-area::after {
     opacity: .72;
   }
 }
+
+/* Correção definitiva: remover o filete branco/neve abaixo do cabeçalho em todas as páginas que usam esta camada. */
+body.agt-v2 header::after,body.agt-profile-v2 header::after,body.agt-social-v2 header::after,header.top::after,header::after{content:none!important;display:none!important;height:0!important;background:none!important;filter:none!important}
