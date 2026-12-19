@@ -118,6 +118,32 @@
 .item-purchase-actions{display:flex;gap:9px}
 .item-purchase-actions button{flex:1}
 .item-purchase-cancel{border:1px solid #76539a;border-radius:9px;padding:10px;background:#30203d;color:#fff;font-weight:800;cursor:pointer}
+
+/* LOJA MOBILE — catálogo compacto para visualizar mais opções por rolagem */
+@media(max-width:600px){
+  .wrap{width:calc(100% - 20px) !important;padding-left:0 !important;padding-right:0 !important}
+  .intro{margin:14px 0 12px !important}
+  .intro h1{font-size:25px !important}
+  .intro p{font-size:12px !important;line-height:1.4}
+  .tabs{gap:6px !important;margin:12px 0 15px !important}
+  .tab{padding:8px 9px !important;font-size:10px !important;border-radius:8px !important}
+  .section-title{font-size:16px !important;margin:16px 0 10px !important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}
+  .item{padding:9px !important;border-radius:11px !important}
+  .item h3,.item-title{font-size:12px !important;line-height:1.25}
+  .item p,.item-description{font-size:10px !important;line-height:1.35}
+  .preview{height:62px !important;margin-bottom:8px !important;border-radius:8px !important;font-size:15px !important}
+  .item .action,.item button,.item .buy,.item .equip{width:100%;padding:8px 6px !important;font-size:10px !important;border-radius:7px !important}
+  .item .price,.item-price{font-size:11px !important;margin:5px 0 !important}
+  .notice{padding:10px !important;margin:10px 0 !important;font-size:11px !important;line-height:1.4}
+  .coin-history{padding:12px !important;margin-top:18px !important}
+  .coin-history-head h2{font-size:14px !important}
+  .top{padding:10px 12px !important;min-height:56px}
+  .brand{font-size:16px !important}
+  .wallet,.back{font-size:10px !important;padding:7px !important}
+}
+@media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:6px !important}.item{padding:7px !important}}
+
 </style>  <link rel="stylesheet" href="./agt-v2.css">
 <style>
 
