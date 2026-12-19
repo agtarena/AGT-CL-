@@ -1304,6 +1304,19 @@ footer span {color:var(--neon)}
 [hidden] {
   display:none !important;
 }
+
+/* FUNDO NATALINO — enquadramento adaptado para celulares */
+@media (max-width:600px) {
+  body::before {
+    background-image:
+      linear-gradient(rgba(9,6,17,.42),rgba(9,6,17,.72)),
+      url("./Banner%20Natalino%20Neon%20da%20AGT%20Arena.png");
+    background-size: 100% 100%, 100% auto;
+    background-position: center center, center top;
+    background-repeat: no-repeat;
+    background-color: #090611;
+  }
+}
 </style>
   <link rel="stylesheet" href="./agt-v2.css">
 </head>
