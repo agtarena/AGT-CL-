@@ -1268,12 +1268,17 @@ footer span {color:var(--neon)}
 }
 
 
-/* CORREÇÃO: remover faixa clara/separador logo abaixo do cabeçalho */
-header {
-  background: #090611 !important;
+/* CORREÇÃO: remover completamente o filete decorativo claro abaixo do cabeçalho */
+header,
+header::before,
+header::after {
   border-bottom: 0 !important;
-  box-shadow: 0 4px 16px rgba(0,0,0,.28);
-  margin-bottom: 0 !important;
+  background-color: #090611 !important;
+  box-shadow: none !important;
+}
+header::after {
+  content: none !important;
+  display: none !important;
 }
 
 </style>
