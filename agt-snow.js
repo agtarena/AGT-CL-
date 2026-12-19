@@ -20,12 +20,12 @@
   const count = () => mobile() ? 42 : 72;
 
   function makeParticle() {
-    const crystal = Math.random() < 0.42;
+    const crystal = Math.random() < (mobile() ? 0.08 : 0.18);
     return {
       x: Math.random() * w,
       y: Math.random() * h,
       type: crystal ? "crystal" : "snow",
-      size: crystal ? 6 + Math.random() * 5 : 0.9 + Math.random() * 2.2,
+      size: crystal ? (mobile() ? 2.2 + Math.random() * 1.5 : 3.2 + Math.random() * 2) : 0.9 + Math.random() * 2.2,
       speed: crystal ? 0.25 + Math.random() * 0.30 : 0.16 + Math.random() * 0.28,
       drift: (Math.random() - 0.5) * (crystal ? 0.22 : 0.16),
       sway: Math.random() * Math.PI * 2,
@@ -51,7 +51,7 @@
     ctx.rotate(p.rotation);
     ctx.strokeStyle = "rgba(239,248,255," + p.alpha + ")";
     ctx.fillStyle = "rgba(255,255,255," + Math.min(1, p.alpha + 0.12) + ")";
-    ctx.lineWidth = 1.25;
+    ctx.lineWidth = mobile() ? 0.8 : 1.0;
     ctx.lineCap = "round";
     ctx.shadowColor = "rgba(166,213,255,.95)";
     ctx.shadowBlur = 9;
