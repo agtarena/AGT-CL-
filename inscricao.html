@@ -53,4 +53,5 @@ document.getElementById('agt-recruitment-form').addEventListener('submit',event=
  if(event.submitter?.value==='email'){const subject=encodeURIComponent('Inscrição de recrutamento — AGT');window.location.href='mailto:cimadomkayque@gmail.com?subject='+subject+'&body='+encodeURIComponent(mensagem);status.textContent='Seu aplicativo de e-mail deve abrir com a inscrição preenchida. Revise e toque em Enviar para concluir.'}
  else{window.open('https://wa.me/5512991173752?text='+encodeURIComponent(mensagem),'_blank','noopener');status.textContent='O WhatsApp foi aberto com a inscrição preenchida. Revise a mensagem e toque em Enviar para concluir.'}
 });
-</script></body></html>
+</script><script src="./agt-snow.js" defer></script>
+</body></html>
