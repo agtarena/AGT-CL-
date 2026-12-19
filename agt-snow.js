@@ -17,7 +17,7 @@
 
   let w = 0, h = 0, particles = [], raf = 0;
   const mobile = () => window.innerWidth < 700;
-  const count = () => mobile() ? 28 : 48;
+  const count = () => mobile() ? 42 : 72;
 
   function makeParticle() {
     const crystal = Math.random() < 0.42;
