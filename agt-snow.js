@@ -26,7 +26,7 @@
       y: Math.random() * h,
       type: crystal ? "crystal" : "snow",
       size: crystal ? 6 + Math.random() * 5 : 0.9 + Math.random() * 2.2,
-      speed: crystal ? 0.20 + Math.random() * 0.24 : 0.13 + Math.random() * 0.22,
+      speed: crystal ? 0.25 + Math.random() * 0.30 : 0.16 + Math.random() * 0.28,
       drift: (Math.random() - 0.5) * (crystal ? 0.22 : 0.16),
       sway: Math.random() * Math.PI * 2,
       rotation: Math.random() * Math.PI,
