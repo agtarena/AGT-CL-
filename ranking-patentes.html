@@ -105,7 +105,10 @@ main{width:min(950px,92%);margin:48px auto}
     ranking.forEach((p,i)=>{
       const row=document.createElement('div');row.className='player'+(i<3?' rank-'+(i+1):'');
       const medal=document.createElement('div');medal.className='medal';medal.textContent=['🥇','🥈','🥉'][i]||String(i+1)+'º';row.appendChild(medal);
-      if(p.avatar){const img=document.createElement('img');img.className='avatar';img.src=p.avatar;img.alt='Foto de '+p.nick;row.appendChild(img);}
+      const avatarLink=document.createElement('a');avatarLink.className='avatar-link';avatarLink.href=p.id?'./meu-perfil.html?id='+encodeURIComponent(p.id):'./social.html';avatarLink.title='Abrir perfil de '+p.nick;
+      if(p.avatar){const img=document.createElement('img');img.className='avatar';img.src=p.avatar;img.alt='Foto de '+p.nick;avatarLink.appendChild(img);}
+      else{const placeholder=document.createElement('span');placeholder.className='avatar avatar-placeholder';placeholder.textContent='👤';avatarLink.appendChild(placeholder);}
+      row.appendChild(avatarLink);
       const info=document.createElement('div');info.className='info';
       const nick=document.createElement(p.id?'a':'span');nick.className='nick';nick.textContent=p.nick;if(p.id)nick.href='./meu-perfil.html?id='+encodeURIComponent(p.id);
       const details=document.createElement('span');details.className='details';details.textContent=p.level.icon+' '+p.level.name+' • '+fmt(p.score)+' score acumulado';info.append(nick,details);
