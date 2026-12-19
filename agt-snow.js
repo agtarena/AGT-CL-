@@ -16,7 +16,7 @@
   if (!ctx) return;
   let w = 0, h = 0, flakes = [], raf = 0;
   const mobile = () => window.innerWidth < 700;
-  const count = () => mobile() ? 24 : 48;
+  const count = () => mobile() ? 20 : 40;
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -27,8 +27,8 @@
     flakes = Array.from({ length: count() }, (_, i) => ({
       x: Math.random() * w, y: Math.random() * h,
       r: 1 + Math.random() * 2.2,
-      speed: .22 + Math.random() * .48,
-      drift: -.18 + Math.random() * .36,
+      speed: .10 + Math.random() * .20,
+      drift: -.10 + Math.random() * .20,
       sway: Math.random() * Math.PI * 2,
       alpha: .32 + Math.random() * .5
     }));
@@ -37,9 +37,9 @@
   function draw() {
     ctx.clearRect(0, 0, w, h);
     for (const f of flakes) {
-      f.sway += .006;
+      f.sway += .004;
       f.y += f.speed;
-      f.x += f.drift + Math.sin(f.sway) * .22;
+      f.x += f.drift + Math.sin(f.sway) * .12;
       if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
       if (f.x < -5) f.x = w + 5;
       if (f.x > w + 5) f.x = -5;
