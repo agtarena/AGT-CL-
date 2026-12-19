@@ -405,3 +405,43 @@ body.agt-social-v2 .primary-btn {
     filter: none;
   }
 }
+
+
+/* CORREÇÃO NATALINA: camada real de neve criada nos cartões pelo script */
+.agt-frosted {
+  overflow: visible !important;
+}
+.agt-frost-cap {
+  position: absolute;
+  z-index: 5;
+  top: -2px;
+  left: 8px;
+  right: 8px;
+  height: 10px;
+  display: block;
+  pointer-events: none;
+  border-radius: 2px 3px 45% 35%;
+  background:
+    radial-gradient(ellipse at 8% 20%, rgba(255,255,255,.98) 0 3px, transparent 7px),
+    radial-gradient(ellipse at 23% 0%, rgba(236,247,255,.96) 0 4px, transparent 8px),
+    radial-gradient(ellipse at 46% 18%, rgba(255,255,255,.94) 0 3px, transparent 8px),
+    radial-gradient(ellipse at 68% 0%, rgba(230,243,255,.98) 0 4px, transparent 9px),
+    radial-gradient(ellipse at 91% 15%, rgba(255,255,255,.96) 0 3px, transparent 8px),
+    linear-gradient(180deg, rgba(246,251,255,.96) 0%, rgba(210,232,250,.72) 42%, rgba(210,232,250,0) 100%);
+  filter: drop-shadow(0 2px 3px rgba(185,218,255,.38));
+  opacity: .96;
+}
+.agt-frost-cap::after {
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 5px;
+  height: 3px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent);
+  filter: blur(1px);
+}
+@media (max-width: 700px) {
+  .agt-frost-cap { height: 8px; left: 6px; right: 6px; }
+}
