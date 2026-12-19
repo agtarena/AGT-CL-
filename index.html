@@ -1783,11 +1783,8 @@ header::after {
   const giftClose = document.getElementById('agt-gift-close');
   const giftClaim = document.getElementById('agt-gift-claim');
   const giftMessage = document.getElementById('agt-gift-message');
-  const giftDismissKey = 'agt-christmas-gift-dismissed-2026';
-
   function fecharPresente() {
     giftOverlay.hidden = true;
-    try { localStorage.setItem(giftDismissKey, '1'); } catch (_) {}
   }
   giftClose.addEventListener('click', fecharPresente);
   giftOverlay.addEventListener('click', event => {
@@ -1818,9 +1815,7 @@ header::after {
     giftClaim.textContent = '🎄 RESGATAR PRESENTE';
     giftClaim.disabled = false;
     giftMessage.textContent = 'Resgate seu presente de Natal e aproveite suas moedas na loja AGT Arena.';
-    let dismissed = false;
-    try { dismissed = localStorage.getItem(giftDismissKey) === '1'; } catch (_) {}
-    giftOverlay.hidden = dismissed;
+    giftOverlay.hidden = false;
   }
 
   giftClaim.addEventListener('click', async () => {
