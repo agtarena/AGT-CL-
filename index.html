@@ -2249,12 +2249,6 @@ header::after {
       link.appendChild(placeholder);
     }
 
-    if (!profile || !profile.avatar_url) {
-      const agtMark = document.createElement('span');
-      agtMark.className = 'agt-ranking-tag';
-      agtMark.textContent = 'AGT';
-      link.appendChild(agtMark);
-    }
     if (medalha) {
       const medalBadge = document.createElement('span');
       medalBadge.className = 'agt-avatar-rank-medal';
