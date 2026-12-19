@@ -1157,6 +1157,9 @@ footer span {color:var(--neon)}
     font-size:clamp(46px,11.5vw,68px);
     letter-spacing:0;
     line-height:1.05;
+    /* No celular, remover o contorno e o brilho neon ao redor das letras */
+    -webkit-text-stroke:0;
+    filter:none;
   }
 
   .hero .hero-content h1 > span {white-space:nowrap}
