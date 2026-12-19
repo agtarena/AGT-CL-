@@ -536,6 +536,7 @@ body.profile-bg-sapphire-palace::before{background:radial-gradient(circle at 25%
   else{rows.slice(0,3).forEach((r,i)=>{const card=document.createElement('div');card.className='podium-card '+['first','second','third'][i];const medal=document.createElement('span');medal.className='podium-medal';medal.textContent=['🥇','🥈','🥉'][i];const place=document.createElement('span');place.className='podium-place';place.textContent=(i+1)+'º MELHOR SCORE';const score=document.createElement('strong');score.className='podium-score';score.textContent=fmt(r.score)+' SCORE';const nick=document.createElement('span');nick.className='podium-nick';nick.textContent=r.nick||profile.nick;const date=document.createElement('small');date.className='podium-date';date.textContent=dateFmt(r.source_date);card.append(medal,place,score,nick,date);podium.appendChild(card);});}
 })();
 </script>
+<script src="./agt-snow.js" defer></script>
 </body>
 </html>
 
