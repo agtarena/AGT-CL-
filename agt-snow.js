@@ -1,4 +1,4 @@
-/* AGT Arena — neve natalina variada, cristais e animação leve */
+/* AGT Arena — neve e cristais de gelo visíveis, com baixo custo gráfico */
 (() => {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (document.getElementById("agt-snow-layer")) return;
@@ -15,23 +15,23 @@
   const ctx = canvas.getContext("2d", { alpha: true });
   if (!ctx) return;
 
-  let w = 0, h = 0, flakes = [], raf = 0;
+  let w = 0, h = 0, particles = [], raf = 0;
   const mobile = () => window.innerWidth < 700;
-  const count = () => mobile() ? 19 : 36;
+  const count = () => mobile() ? 28 : 48;
 
-  function makeFlake() {
-    const crystal = Math.random() < 0.24;
+  function makeParticle() {
+    const crystal = Math.random() < 0.42;
     return {
       x: Math.random() * w,
       y: Math.random() * h,
       type: crystal ? "crystal" : "snow",
-      size: crystal ? 2.8 + Math.random() * 2.5 : 0.7 + Math.random() * 2.1,
-      speed: 0.11 + Math.random() * 0.22,
-      drift: -0.09 + Math.random() * 0.18,
+      size: crystal ? 6 + Math.random() * 5 : 0.9 + Math.random() * 2.2,
+      speed: crystal ? 0.20 + Math.random() * 0.24 : 0.13 + Math.random() * 0.22,
+      drift: (Math.random() - 0.5) * (crystal ? 0.22 : 0.16),
       sway: Math.random() * Math.PI * 2,
       rotation: Math.random() * Math.PI,
-      spin: (Math.random() - 0.5) * 0.0025,
-      alpha: 0.34 + Math.random() * 0.52
+      spin: (Math.random() - 0.5) * (crystal ? 0.006 : 0.002),
+      alpha: crystal ? 0.72 + Math.random() * 0.25 : 0.38 + Math.random() * 0.48
     };
   }
 
@@ -42,60 +42,65 @@
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    flakes = Array.from({ length: count() }, makeFlake);
+    particles = Array.from({ length: count() }, makeParticle);
   }
 
-  function drawCrystal(f) {
+  function drawCrystal(p) {
     ctx.save();
-    ctx.translate(f.x, f.y);
-    ctx.rotate(f.rotation);
-    ctx.strokeStyle = "rgba(232,244,255," + f.alpha + ")";
-    ctx.lineWidth = 0.75;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.strokeStyle = "rgba(239,248,255," + p.alpha + ")";
+    ctx.fillStyle = "rgba(255,255,255," + Math.min(1, p.alpha + 0.12) + ")";
+    ctx.lineWidth = 1.25;
     ctx.lineCap = "round";
-    ctx.shadowColor = "rgba(190,220,255,.65)";
-    ctx.shadowBlur = 5;
+    ctx.shadowColor = "rgba(166,213,255,.95)";
+    ctx.shadowBlur = 9;
 
+    // Cristal de seis braços com ramificações e núcleo brilhante.
     for (let arm = 0; arm < 6; arm++) {
       ctx.save();
       ctx.rotate(arm * Math.PI / 3);
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(0, -f.size * 1.65);
-      ctx.moveTo(0, -f.size * 0.78);
-      ctx.lineTo(-f.size * 0.38, -f.size * 1.13);
-      ctx.moveTo(0, -f.size * 0.78);
-      ctx.lineTo(f.size * 0.38, -f.size * 1.13);
+      ctx.lineTo(0, -p.size * 1.65);
+      ctx.moveTo(0, -p.size * 0.78);
+      ctx.lineTo(-p.size * 0.48, -p.size * 1.20);
+      ctx.moveTo(0, -p.size * 0.78);
+      ctx.lineTo(p.size * 0.48, -p.size * 1.20);
       ctx.stroke();
       ctx.restore();
     }
+    ctx.beginPath();
+    ctx.arc(0, 0, 1.65, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
 
-    for (const f of flakes) {
-      f.sway += 0.003;
-      f.y += f.speed;
-      f.x += f.drift + Math.sin(f.sway) * 0.10;
-      f.rotation += f.spin;
+    for (const p of particles) {
+      p.sway += 0.004;
+      p.y += p.speed;
+      p.x += p.drift + Math.sin(p.sway) * (p.type === "crystal" ? 0.16 : 0.10);
+      p.rotation += p.spin;
 
-      if (f.y > h + 12) {
-        f.y = -12;
-        f.x = Math.random() * w;
+      if (p.y > h + 22) {
+        p.y = -22;
+        p.x = Math.random() * w;
       }
-      if (f.x < -12) f.x = w + 12;
-      if (f.x > w + 12) f.x = -12;
+      if (p.x < -22) p.x = w + 22;
+      if (p.x > w + 22) p.x = -22;
 
-      if (f.type === "crystal") {
-        drawCrystal(f);
+      if (p.type === "crystal") {
+        drawCrystal(p);
       } else {
-        const shimmer = 0.88 + Math.sin(f.sway * 2) * 0.12;
+        const shimmer = 0.88 + Math.sin(p.sway * 2) * 0.12;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255,255,255," + (f.alpha * shimmer) + ")";
-        ctx.shadowColor = "rgba(218,232,255,.55)";
-        ctx.shadowBlur = f.size > 1.8 ? 5 : 2;
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255," + (p.alpha * shimmer) + ")";
+        ctx.shadowColor = "rgba(218,232,255,.65)";
+        ctx.shadowBlur = p.size > 1.8 ? 5 : 2;
         ctx.fill();
       }
     }
@@ -104,8 +109,48 @@
     raf = requestAnimationFrame(draw);
   }
 
+  // Neve acumulada em elementos de interface, inclusive nos itens criados pelo ranking.
+  function addFrostCaps(root) {
+    const selector = [
+      ".card", ".panel", ".profile-card", ".stat", ".player",
+      ".agt-ranking-item", ".score-item", ".podium-card",
+      ".performance-card", ".patent-panel", ".patent-rank-item",
+      ".achievement", ".community-panel", ".month-card",
+      ".ranking-card", ".rank-card", ".empty", ".agt-ranking-empty"
+    ].join(",");
+    const nodes = [];
+    if (root.nodeType === 1 && root.matches?.(selector)) nodes.push(root);
+    if (root.querySelectorAll) nodes.push(...root.querySelectorAll(selector));
+
+    nodes.forEach(el => {
+      if (el.dataset.agtFrosted === "1") return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 115 || rect.height < 38) return;
+      el.dataset.agtFrosted = "1";
+      if (getComputedStyle(el).position === "static") el.style.position = "relative";
+      el.classList.add("agt-frosted");
+      const cap = document.createElement("span");
+      cap.className = "agt-frost-cap";
+      cap.setAttribute("aria-hidden", "true");
+      el.appendChild(cap);
+    });
+  }
+
+  function initFrost() {
+    addFrostCaps(document);
+    const observer = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === 1) addFrostCaps(node);
+      }));
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
   resize();
   window.addEventListener("resize", resize, { passive: true });
+  document.addEventListener("DOMContentLoaded", initFrost, { once: true });
+  if (document.readyState !== "loading") initFrost();
+
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       cancelAnimationFrame(raf);
