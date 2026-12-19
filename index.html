@@ -958,9 +958,15 @@ section {
   display:flex;
   align-items:center;
   justify-content:center;
-  color:#e8d5ff;
-  font-size:21px;
+  color:#c9b8dc;
+  background:linear-gradient(145deg,#30213f,#1a1424);
   text-decoration:none;
+}
+.agt-player-avatar-placeholder svg {
+  width:23px;
+  height:23px;
+  display:block;
+  fill:currentColor;
 }
 
 /* RECRUTAMENTO */
@@ -2264,7 +2270,7 @@ a.monthly-ranking-button:hover {
     } else {
       const placeholder = document.createElement('span');
       placeholder.className = 'agt-player-avatar agt-player-avatar-placeholder';
-      placeholder.textContent = 'AGT';
+      placeholder.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.15-7.5 4.8V21h15v-2.2c0-2.65-3.3-4.8-7.5-4.8Z"/></svg>';
       placeholder.setAttribute('aria-hidden', 'true');
       link.appendChild(placeholder);
     }
@@ -2703,7 +2709,7 @@ a.monthly-ranking-button:hover {
         }else{
           const placeholder=document.createElement('span');
           placeholder.className='agt-player-avatar agt-player-avatar-placeholder';
-          placeholder.textContent='AGT';
+          placeholder.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.15-7.5 4.8V21h15v-2.2c0-2.65-3.3-4.8-7.5-4.8Z"/></svg>';
           avatarLink.appendChild(placeholder);
         }
         const medalBadge=document.createElement('span');
