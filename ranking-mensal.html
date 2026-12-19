@@ -613,8 +613,11 @@ footer {
 
     try {
 
-     const capturasResult = await buscarCapturas(inicio,fim);
-const perfisResult = { data: [], error: null };
+     const [capturasResult, perfisResult, aliasesResult] = await Promise.all([
+        buscarCapturas(inicio,fim),
+        db.from('profiles').select('id,nick,nicks,avatar_url').limit(1000),
+        db.from('profile_nicks').select('user_id,nick')
+      ]);
 
       if(numeroConsulta !== consultaAtual) return;
 
@@ -626,11 +629,23 @@ const perfisResult = { data: [], error: null };
       }
 
       const perfis = {};
-
+      const normalizarNickPerfil = value => String(value || '').trim().replace(/^AGT\\s*\\|\\s*/i,'').trim().toLowerCase();
+      const perfisPorId = new Map();
       (perfisResult.data || []).forEach(profile => {
-        if(profile.nick) {
-          perfis[profile.nick.trim().toLowerCase()] =
-            profile.avatar_url;
+        if(!profile.id) return;
+        perfisPorId.set(profile.id,profile);
+        [profile.nick,...(Array.isArray(profile.nicks)?profile.nicks:[])].forEach(name => {
+          if(name) {
+            perfis[String(name).trim().toLowerCase()] = profile;
+            perfis[normalizarNickPerfil(name)] = profile;
+          }
+        });
+      });
+      (aliasesResult.data || []).forEach(alias => {
+        const profile = perfisPorId.get(alias.user_id);
+        if(profile && alias.nick) {
+          perfis[String(alias.nick).trim().toLowerCase()] = profile;
+          perfis[normalizarNickPerfil(alias.nick)] = profile;
         }
       });
 
@@ -706,29 +721,34 @@ const perfisResult = { data: [], error: null };
 
         item.appendChild(medal);
 
-        const avatarUrl =
-          perfis[player.nick.trim().toLowerCase()];
-
-        if(avatarUrl) {
-          const avatar = document.createElement('img');
-          avatar.className = 'avatar';
-          avatar.src = avatarUrl;
-          avatar.alt = 'Foto de ' + player.nick;
-          avatar.loading = 'lazy';
-
-          avatar.onerror = function() {
-            avatar.style.display = 'none';
-          };
-
-          item.appendChild(avatar);
+        const perfil = perfis[player.nick.trim().toLowerCase()] || perfis[normalizarNickPerfil(player.nick)] || null;
+        const perfilUrl = perfil?.id ? './meu-perfil.html?id=' + encodeURIComponent(perfil.id) : './social.html';
+        const avatarLink = document.createElement('a');
+        avatarLink.className = 'avatar-link';
+        avatarLink.href = perfilUrl;
+        avatarLink.title = 'Abrir perfil de ' + player.nick;
+        const avatar = document.createElement('span');
+        if(perfil?.avatar_url) {
+          const img = document.createElement('img');
+          img.className = 'avatar';
+          img.src = perfil.avatar_url;
+          img.alt = 'Foto de ' + player.nick;
+          img.loading = 'lazy';
+          avatarLink.appendChild(img);
+        } else {
+          avatar.className = 'avatar avatar-placeholder';
+          avatar.textContent = '👤';
+          avatarLink.appendChild(avatar);
         }
+        item.appendChild(avatarLink);
 
         const info = document.createElement('div');
         info.className = 'info';
 
-        const nick = document.createElement('span');
+        const nick = document.createElement('a');
         nick.className = 'nick';
         nick.textContent = player.nick;
+        nick.href = perfilUrl;
 
         const details = document.createElement('span');
         details.className = 'details';
