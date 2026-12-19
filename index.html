@@ -1305,14 +1305,14 @@ footer span {color:var(--neon)}
   display:none !important;
 }
 
-/* FUNDO NATALINO — enquadramento proporcional para celulares */
+/* BANNER NATALINO VERTICAL — exclusivo para celulares (750x1334) */
 @media (max-width:600px) {
   body::before {
     background-image:
       linear-gradient(rgba(9,6,17,.34),rgba(9,6,17,.76)),
-      url("./Banner%20Natalino%20Neon%20da%20AGT%20Arena.png");
-    /* Mantém a arte inteira visível, sem cortes nem deformação. */
-    background-size: 100% 100%, min(92vw, 430px) auto;
+      url("./AGT_Arena_Natalino_750x1334.png");
+    /* A proporção vertical preenche a tela sem esticar a arte. */
+    background-size: 100% 100%, cover;
     background-position: center center, center top;
     background-repeat: no-repeat;
     background-color: #090611;
