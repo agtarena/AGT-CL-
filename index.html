@@ -2239,6 +2239,7 @@ a.monthly-ranking-button:hover {
       nomes.forEach(nome => {
         if (nome && String(nome).trim()) {
           profilesCache[String(nome).trim().toLowerCase()] = profile;
+          profilesCache[normalizarNickPerfil(nome)] = profile;
         }
       });
     });
@@ -2246,13 +2247,23 @@ a.monthly-ranking-button:hover {
     renderizarPesquisaGlobal();
   }
 
+  function normalizarNickPerfil(nick) {
+    return String(nick || '').trim().replace(/^AGT\\s*\\|\\s*/i,'').trim().toLowerCase();
+  }
+
+  function encontrarPerfilPorNick(nick) {
+    return profilesCache[String(nick || '').trim().toLowerCase()]
+      || profilesCache[normalizarNickPerfil(nick)]
+      || null;
+  }
+
   function urlPerfilPorNick(nick) {
-    const profile = profilesCache[(nick || '').trim().toLowerCase()];
+    const profile = encontrarPerfilPorNick(nick);
     return profile?.id ? './meu-perfil.html?id=' + encodeURIComponent(profile.id) : './social.html';
   }
 
   function adicionarAvatarRanking(container, nick, medalha, colocacao) {
-    const profile = profilesCache[(nick || '').trim().toLowerCase()];
+    const profile = encontrarPerfilPorNick(nick);
 
     const link = document.createElement('a');
     link.className = 'agt-avatar-profile-link';
