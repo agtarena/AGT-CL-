@@ -18,11 +18,13 @@
 
   const player = document.createElement('div');
   player.id = 'agt-xmas-player';
-  player.innerHTML = '<button type="button" aria-label="Tocar música natalina" title="Tocar/pausar">▶</button><span>Música de Natal</span><input aria-label="Volume da música" type="range" min="0" max="0.45" step="0.01" value="0.18" title="Volume">';
+  player.innerHTML = '<button type="button" aria-label="Tocar música natalina" title="Tocar/pausar">▶</button><span id="agt-xmas-status">Música de Natal</span><input aria-label="Volume da música" type="range" min="0" max="0.45" step="0.01" value="0.18" title="Volume">';
   document.body.appendChild(player);
 
   const button = player.querySelector('button');
   const volume = player.querySelector('input');
+  const status = player.querySelector('#agt-xmas-status');
+  let autoStartPending = false;
   let ctx = null, master = null, timer = null, nextBeat = 0, beat = 0, playing = false;
   const bpm = 80, beatDur = 60 / bpm;
   const chords = [
@@ -91,6 +93,7 @@
     timer = window.setInterval(scheduler, 45);
     scheduler();
     button.textContent = 'Ⅱ';
+    status.textContent = 'Música de Natal';
     button.setAttribute('aria-label','Pausar música natalina');
     try { localStorage.setItem('agt-xmas-music','on'); } catch(e) {}
   }
@@ -101,16 +104,28 @@
     timer = null;
     if (ctx && ctx.state === 'running') await ctx.suspend();
     button.textContent = '▶';
+    status.textContent = 'Música de Natal';
     button.setAttribute('aria-label','Tocar música natalina');
     try { localStorage.setItem('agt-xmas-music','off'); } catch(e) {}
   }
 
-  button.addEventListener('click', () => playing ? pause() : start().catch(()=>{}));
+  button.addEventListener('click', () => playing ? pause() : start().catch(()=>{ status.textContent = 'Toque para ativar a música'; }));
   volume.addEventListener('input', () => { if (master) master.gain.setTargetAtTime(Number(volume.value),ctx.currentTime,0.08); });
-  // Tenta retomar ao navegar, caso o navegador permita; se bloquear, o botão continua disponível.
-  try {
-    if (localStorage.getItem('agt-xmas-music') === 'on') {
-      start().catch(() => { button.textContent = '▶'; });
-    }
-  } catch(e) {}
+  // Autoplay é tentado em toda visita, mas o navegador pode exigir interação.
+  let preference = null;
+  try { preference = localStorage.getItem('agt-xmas-music'); } catch(e) {}
+  autoStartPending = preference !== 'off';
+  if (autoStartPending) {
+    start().catch(() => {
+      button.textContent = '▶';
+      status.textContent = 'Toque para ativar a música';
+    });
+    const unlockOnInteraction = () => {
+      if (!autoStartPending || playing) return;
+      autoStartPending = false;
+      start().catch(() => { status.textContent = 'Clique em ▶ para ouvir'; });
+    };
+    document.addEventListener('pointerdown', unlockOnInteraction, { once: true, capture: true });
+    document.addEventListener('keydown', unlockOnInteraction, { once: true, capture: true });
+  }
 })();
