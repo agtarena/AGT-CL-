@@ -1287,11 +1287,48 @@ header::after {
   display: none !important;
 }
 
+
+/* PRESENTE DE NATAL AGT */
+.agt-gift-overlay{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,3,12,.78);backdrop-filter:blur(7px)}
+.agt-gift-overlay[hidden]{display:none!important}
+.agt-gift-card{position:relative;width:min(100%,430px);padding:34px 25px 28px;text-align:center;overflow:hidden;border:1px solid #8c5ac2;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#563078 0%,#251535 48%,#100b19 100%);box-shadow:0 20px 70px #000b,0 0 32px #a64cff35;color:#fff}
+.agt-gift-card:before{content:"";position:absolute;inset:9px;border:1px solid #d8b4ff45;border-radius:16px;pointer-events:none}
+.agt-gift-close{position:absolute;right:14px;top:12px;z-index:2;width:32px;height:32px;border:1px solid #ffffff40;border-radius:50%;background:#100b19;color:#fff;font-size:21px;cursor:pointer}
+.agt-gift-icon{font-size:42px;margin-bottom:10px;filter:drop-shadow(0 0 12px #d6a5ff)}
+.agt-gift-kicker{color:#e6caff;font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+.agt-gift-card h2{margin:9px 0 12px;font-size:clamp(25px,7vw,33px);color:#fff}
+.agt-gift-card p{position:relative;color:#e2d6ed;font-size:14px;line-height:1.65;margin:0 auto 16px;max-width:330px}
+.agt-gift-amount{font-size:42px;font-weight:950;letter-spacing:-1px;color:#d8b4ff;text-shadow:0 0 18px #a64cff88;margin:10px 0 18px}
+.agt-gift-amount small{font-size:14px;letter-spacing:1px}
+.agt-gift-action{position:relative;width:100%;max-width:290px;padding:14px 20px;border:1px solid #a5f4b9;border-radius:12px;background:linear-gradient(135deg,#baffc9,#39c96c);color:#092012;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 0 22px #39c96c45}
+.agt-gift-action:disabled{opacity:.65;cursor:wait}
+.agt-gift-note{display:block;margin-top:12px;color:#b9a9c9;font-size:11px}
+.agt-gift-success{color:#a8ffc0!important;font-weight:800}
+.agt-ranking-item{position:relative}
+.agt-ranking-medal{display:none!important}
+.agt-avatar-profile-link{position:relative;display:inline-flex;flex:0 0 auto}
+.agt-avatar-rank-medal{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;display:grid;place-items:center;border:1px solid #090611;border-radius:50%;background:#21152f;font-size:10px;line-height:1;box-shadow:0 1px 5px #000a}
+.agt-ranking-place{position:absolute;right:7px;top:5px;color:#9a75bd;font-size:8px;font-weight:800;opacity:.78;letter-spacing:.3px}
+.agt-ranking-tag{display:inline-block;margin-left:5px;padding:1px 5px;border:1px solid #8b35ff66;border-radius:5px;background:#8b35ff20;color:#cda7ff;font-size:8px;font-weight:900;letter-spacing:.7px;vertical-align:middle}
+@media(max-width:600px){.agt-gift-card{padding:30px 19px 24px}.agt-gift-amount{font-size:36px}.agt-avatar-rank-medal{width:14px;height:14px;font-size:9px}.agt-ranking-place{right:5px;top:4px;font-size:7px}}
 </style>
   <link rel="stylesheet" href="./agt-v2.css">
 </head>
 
 <body class="agt-v2">
+<div class="agt-gift-overlay" id="agt-gift-overlay" hidden>
+  <section class="agt-gift-card" role="dialog" aria-modal="true" aria-labelledby="agt-gift-title">
+    <button class="agt-gift-close" id="agt-gift-close" type="button" aria-label="Fechar presente">×</button>
+    <div class="agt-gift-icon" aria-hidden="true">🎁</div>
+    <div class="agt-gift-kicker">Um presente especial de Natal</div>
+    <h2 id="agt-gift-title">A AGT agradece você!</h2>
+    <p>A AGT agradece por utilizar nosso site e por fazer parte da nossa família. Preparamos um presente especial para você!</p>
+    <div class="agt-gift-amount">250 <small>MOEDAS AGT</small></div>
+    <p id="agt-gift-message">Resgate seu presente de Natal e aproveite suas moedas na loja AGT Arena.</p>
+    <button class="agt-gift-action" id="agt-gift-claim" type="button">🎄 RESGATAR PRESENTE</button>
+    <small class="agt-gift-note">Presente limitado a um resgate por conta.</small>
+  </section>
+</div>
 
 <header>
   <div class="agt-wallet" id="agt-wallet" hidden>
@@ -1741,6 +1778,82 @@ header::after {
 
   let currentUser = null;
 
+  /* PRESENTE DE NATAL — resgate seguro e único validado no Supabase */
+  const giftOverlay = document.getElementById('agt-gift-overlay');
+  const giftClose = document.getElementById('agt-gift-close');
+  const giftClaim = document.getElementById('agt-gift-claim');
+  const giftMessage = document.getElementById('agt-gift-message');
+  const giftDismissKey = 'agt-christmas-gift-dismissed-2026';
+
+  function fecharPresente() {
+    giftOverlay.hidden = true;
+    try { localStorage.setItem(giftDismissKey, '1'); } catch (_) {}
+  }
+  giftClose.addEventListener('click', fecharPresente);
+  giftOverlay.addEventListener('click', event => {
+    if (event.target === giftOverlay) fecharPresente();
+  });
+
+  async function verificarPresenteNatal(user) {
+    if (!user) {
+      giftOverlay.hidden = false;
+      giftClaim.textContent = 'ENTRE NA CONTA PARA RESGATAR';
+      giftClaim.disabled = false;
+      giftMessage.textContent = 'Faça login ou crie sua conta AGT para receber as 250 moedas.';
+      return;
+    }
+    const {data,error} = await db.from('agt_christmas_gift_claims')
+      .select('user_id').eq('user_id',user.id).maybeSingle();
+    if (error) {
+      console.warn('Não foi possível verificar o presente:',error.message);
+      giftOverlay.hidden = false;
+      giftClaim.textContent = 'TENTAR RESGATAR';
+      giftMessage.textContent = 'Seu presente está disponível. Faça o resgate com sua conta conectada.';
+      return;
+    }
+    if (data) {
+      giftOverlay.hidden = true;
+      return;
+    }
+    giftClaim.textContent = '🎄 RESGATAR PRESENTE';
+    giftClaim.disabled = false;
+    giftMessage.textContent = 'Resgate seu presente de Natal e aproveite suas moedas na loja AGT Arena.';
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(giftDismissKey) === '1'; } catch (_) {}
+    giftOverlay.hidden = dismissed;
+  }
+
+  giftClaim.addEventListener('click', async () => {
+    if (!currentUser) {
+      fecharPresente();
+      abrirMenu();
+      avisar('Entre ou crie sua conta para resgatar as 250 moedas de Natal.');
+      return;
+    }
+    giftClaim.disabled = true;
+    giftClaim.textContent = 'PROCESSANDO...';
+    giftMessage.textContent = 'Estamos creditando suas 250 moedas na carteira.';
+    const {data,error} = await db.rpc('agt_claim_christmas_gift');
+    if (error) {
+      giftClaim.disabled = false;
+      giftClaim.textContent = 'TENTAR NOVAMENTE';
+      giftMessage.textContent = error.message || 'Não foi possível concluir o resgate. Tente novamente.';
+      return;
+    }
+    if (!data?.success && data?.already_claimed) {
+      giftMessage.textContent = 'Esta conta já resgatou o presente de Natal. Obrigado por fazer parte da AGT!';
+      giftMessage.classList.add('agt-gift-success');
+      giftClaim.textContent = 'PRESENTE JÁ RESGATADO';
+      giftClaim.disabled = true;
+      await carregarCarteiraAGT();
+      return;
+    }
+    giftMessage.textContent = 'Presente concluído! 250 moedas foram adicionadas ao seu saldo. Boas festas! 🎄';
+    giftMessage.classList.add('agt-gift-success');
+    giftClaim.textContent = '✓ RESGATE CONCLUÍDO';
+    await carregarCarteiraAGT();
+  });
+
   /* CARTEIRA DE MOEDAS AGT */
   const walletBox = document.getElementById('agt-wallet');
   const walletValue = document.getElementById('agt-wallet-value');
@@ -1797,6 +1910,7 @@ header::after {
     const user = session?.user || null;
     currentUser = user;
     carregarCarteiraAGT();
+    verificarPresenteNatal(user);
 
     loggedOutArea.hidden = !!user;
     loggedInArea.hidden = !user;
@@ -2116,7 +2230,7 @@ header::after {
     return profile?.id ? './meu-perfil.html?id=' + encodeURIComponent(profile.id) : './social.html';
   }
 
-  function adicionarAvatarRanking(container, nick) {
+  function adicionarAvatarRanking(container, nick, medalha, colocacao) {
     const profile = profilesCache[(nick || '').trim().toLowerCase()];
 
     const link = document.createElement('a');
@@ -2140,6 +2254,25 @@ header::after {
       link.appendChild(placeholder);
     }
 
+    if (!profile || !profile.avatar_url) {
+      const agtMark = document.createElement('span');
+      agtMark.className = 'agt-ranking-tag';
+      agtMark.textContent = 'AGT';
+      link.appendChild(agtMark);
+    }
+    if (medalha) {
+      const medalBadge = document.createElement('span');
+      medalBadge.className = 'agt-avatar-rank-medal';
+      medalBadge.textContent = medalha;
+      medalBadge.setAttribute('aria-label', 'Medalha de ' + colocacao + 'º lugar');
+      link.appendChild(medalBadge);
+    }
+    if (colocacao) {
+      const place = document.createElement('span');
+      place.className = 'agt-ranking-place';
+      place.textContent = '#' + colocacao;
+      container.appendChild(place);
+    }
     container.appendChild(link);
   }
 
@@ -2276,11 +2409,7 @@ header::after {
 
       if (colocacao <= 3) item.classList.add(`rank-${colocacao}`);
 
-      const medal = document.createElement('div');
-      medal.className = 'agt-ranking-medal';
-      medal.textContent = medalhas[index] || String(colocacao);
-
-      adicionarAvatarRanking(item,player.nick);
+      adicionarAvatarRanking(item,player.nick,medalhas[index] || null,colocacao);
 
       const info = document.createElement('div');
       info.className = 'agt-ranking-info';
@@ -2306,7 +2435,7 @@ header::after {
       scoreLabel.textContent = 'SCORE';
 
       score.append(scoreValue,scoreLabel);
-      item.append(medal,info,score);
+      item.append(info,score);
       rankingList.appendChild(item);
     });
 
@@ -2424,11 +2553,7 @@ header::after {
         const item = document.createElement('div');
         item.className = 'agt-ranking-item rank-' + (index+1);
 
-        const medal = document.createElement('div');
-        medal.className = 'agt-ranking-medal';
-        medal.textContent = medalhas[index];
-
-        adicionarAvatarRanking(item,player.nick);
+        adicionarAvatarRanking(item,player.nick,medalhas[index],index+1);
 
         const info = document.createElement('div');
         info.className = 'agt-ranking-info';
@@ -2454,7 +2579,7 @@ header::after {
         label.textContent = 'SCORE SOMADO';
 
         score.append(value,label);
-        item.append(medal,info,score);
+        item.append(info,score);
         monthList.appendChild(item);
       });
 
@@ -2556,16 +2681,30 @@ header::after {
       ranking.slice(0,3).forEach((p,index)=>{
         const item=document.createElement('div');
         item.className='agt-ranking-item rank-'+(index+1);
-        const medal=document.createElement('div');
-        medal.className='agt-ranking-medal';
-        medal.textContent=['🥇','🥈','🥉'][index];
+        const avatarLink=document.createElement('a');
+        avatarLink.className='agt-avatar-profile-link';
+        avatarLink.href=p.id?'./meu-perfil.html?id='+encodeURIComponent(p.id):'./social.html';
+        avatarLink.setAttribute('aria-label','Abrir perfil de '+p.nick);
         if(p.avatar_url){
           const avatar=document.createElement('img');
           avatar.className='agt-player-avatar';
           avatar.src=p.avatar_url;
           avatar.alt='Foto de '+p.nick;
-          item.append(medal,avatar);
-        }else item.appendChild(medal);
+          avatarLink.appendChild(avatar);
+        }else{
+          const placeholder=document.createElement('span');
+          placeholder.className='agt-player-avatar agt-player-avatar-placeholder';
+          placeholder.textContent='AGT';
+          avatarLink.appendChild(placeholder);
+        }
+        const medalBadge=document.createElement('span');
+        medalBadge.className='agt-avatar-rank-medal';
+        medalBadge.textContent=['🥇','🥈','🥉'][index];
+        avatarLink.appendChild(medalBadge);
+        const place=document.createElement('span');
+        place.className='agt-ranking-place';
+        place.textContent='#'+(index+1);
+        item.append(place,avatarLink);
         const info=document.createElement('div');
         info.className='agt-ranking-info';
         const nick=document.createElement(p.id?'a':'span');
