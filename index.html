@@ -2399,7 +2399,21 @@ a.monthly-ranking-button:hover {
 
       if (!key || !/agt/i.test(nick)) return;
 
-      if (!jogadoresPorNick.has(key)) {
+      const existente = jogadoresPorNick.get(key);
+      const scoreAtual = Number(player.score || 0);
+      const melhorScore = Number(existente?.score || 0);
+      const posAtual = Number(player.position);
+      const melhorPosicao = Number(existente?.position);
+
+      // Mantém o maior score diário do nick, mesmo quando várias capturas
+      // chegam com o mesmo fetched_at e a ordem retornada pelo banco varia.
+      if (
+        !existente ||
+        scoreAtual > melhorScore ||
+        (scoreAtual === melhorScore &&
+          Number.isFinite(posAtual) &&
+          (!Number.isFinite(melhorPosicao) || posAtual < melhorPosicao))
+      ) {
         jogadoresPorNick.set(key,player);
       }
     });
