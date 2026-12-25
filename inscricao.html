@@ -33,25 +33,10 @@ main{max-width:1000px;margin:22px auto 70px;padding:0 20px}.hero{text-align:cent
 <div class="field"><label for="recruit-level">Como avalia sua experiência no Slither.io? *</label><select id="recruit-level" name="Experiência" required><option value="">Selecione</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option><option>Competitivo</option></select></div>
 <div class="field"><label for="recruit-time">Há quanto tempo joga?</label><select id="recruit-time" name="Tempo de jogo"><option value="">Selecione</option><option>Menos de 6 meses</option><option>6 meses a 1 ano</option><option>1 a 3 anos</option><option>Mais de 3 anos</option></select></div>
 <div class="field full"><label for="recruit-why">Por que deseja fazer parte da AGT? O que pode agregar ao clã?</label><textarea id="recruit-why" name="Por que quer entrar" maxlength="700" placeholder="Conte um pouco sobre você e seu estilo de jogo..."></textarea></div>
-<div class="field"><label for="recruit-whatsapp">Seu número de WhatsApp com DDD *</label><input id="recruit-whatsapp" name="WhatsApp para contato" type="tel" required maxlength="25" placeholder="(12) 99999-9999" autocomplete="tel"></div>
-<div class="field"><label for="recruit-contact">Como prefere receber nosso contato? *</label><select id="recruit-contact" name="Preferência de contato" required><option value="">Selecione</option><option>WhatsApp</option><option>E-mail</option></select></div>
 <div class="field full"><label class="consent"><input type="checkbox" name="Consentimento" value="Autorizo contato para fins de recrutamento" required> Autorizo a equipe AGT a utilizar estas informações para avaliar minha inscrição e entrar em contato. *</label></div>
 </div>
 <p class="note">O envio não garante entrada automática no clã. A equipe AGT avaliará a inscrição e falará com você. Menores de 18 anos devem ter autorização do responsável para participar das atividades do clã.</p>
-<div class="actions"><button type="submit" name="delivery" value="whatsapp">Enviar inscrição pelo WhatsApp</button><button class="email" type="submit" name="delivery" value="email">Preparar inscrição por e-mail</button></div><div class="status" id="recruit-form-status" role="status" aria-live="polite"></div></form></section>
+<p class="note">O recrutamento está temporariamente suspenso durante a transferência da administração. Nenhuma inscrição será enviada neste período.</p><div class="status" id="recruit-form-status" role="status" aria-live="polite"></div></form></section>
 <div class="footer">© 2026 AGT ARENA · Uma família, um propósito, uma aliança.</div></main>
-<script>
-document.getElementById('agt-recruitment-form').addEventListener('submit',event=>{
- event.preventDefault();const form=event.currentTarget;const status=document.getElementById('recruit-form-status');
- const horarios=[...form.querySelectorAll('input[name="Horários disponíveis"]:checked')].map(x=>x.value);
- const funcoes=[...form.querySelectorAll('input[name="Funções"]:checked')].map(x=>x.value);
- if(!horarios.length){status.textContent='Selecione pelo menos um horário disponível.';return}
- if(!funcoes.length){status.textContent='Selecione pelo menos uma função no clã.';return}
- const data=new FormData(form),linhas=[];
- for(const [key,value] of data.entries()){if(key==='delivery'||key==='Consentimento')continue;const i=linhas.findIndex(x=>x.key===key);if(i>=0)linhas[i].value+=', '+value;else linhas.push({key,value})}
- const mensagem='NOVA INSCRIÇÃO — RECRUTAMENTO AGT\n\n'+linhas.map(x=>x.key+': '+x.value).join('\n')+'\n\nConsentimento: Autorizado para fins de recrutamento.';
- if(event.submitter?.value==='email'){const subject=encodeURIComponent('Inscrição de recrutamento — AGT');window.location.href='mailto:cimadomkayque@gmail.com?subject='+subject+'&body='+encodeURIComponent(mensagem);status.textContent='Seu aplicativo de e-mail deve abrir com a inscrição preenchida. Revise e toque em Enviar para concluir.'}
- else{window.open('https://wa.me/5512991173752?text='+encodeURIComponent(mensagem),'_blank','noopener');status.textContent='O WhatsApp foi aberto com a inscrição preenchida. Revise a mensagem e toque em Enviar para concluir.'}
-});
-</script><script src="./agt-snow.js" defer></script>
+<script>document.getElementById('agt-recruitment-form').addEventListener('submit',event=>{event.preventDefault();document.getElementById('recruit-form-status').textContent='Recrutamento temporariamente suspenso durante a transferência.'});</script><script src="./agt-snow.js" defer></script>
 </body></html>
